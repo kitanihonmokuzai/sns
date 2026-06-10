@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+  <rect width="640" height="480" fill="#e9eef2"/>
+  <rect y="320" width="640" height="160" fill="#cfd8c3"/>
+  <g transform="translate(320 300)">
+    <path d="M-90 0 L90 0 L70 70 L-70 70 Z" fill="#2e2a26"/>
+    <path d="M0 -80 C 30 -40 35 -15 10 5 C 55 -10 45 -55 0 -80 Z" fill="#e8702a"/>
+    <path d="M-5 -55 C -25 -28 -25 -12 0 3 C -42 -8 -32 -40 -5 -55 Z" fill="#f5a623"/>
+  </g>
+  <g fill="#8fa882">
+    <path d="M80 320 l 36 -90 36 90 Z"/><path d="M520 320 l 32 -80 32 80 Z"/>
+  </g>
+  <text x="320" y="440" font-family="sans-serif" font-size="22" fill="#5a4632" text-anchor="middle">[仮画像] 庭先・アウトドアでの火起こし</text>
+</svg>

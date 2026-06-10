@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+  <rect width="640" height="480" fill="#2e2a26"/>
+  <radialGradient id="g" cx="0.5" cy="0.7" r="0.55">
+    <stop offset="0" stop-color="#f5a623" stop-opacity="0.9"/>
+    <stop offset="1" stop-color="#f5a623" stop-opacity="0"/>
+  </radialGradient>
+  <circle cx="320" cy="330" r="200" fill="url(#g)"/>
+  <path d="M320 200 C 360 260 380 290 350 330 C 400 310 390 250 320 200 Z" fill="#e8702a"/>
+  <path d="M320 230 C 290 280 285 310 320 335 C 250 320 270 260 320 230 Z" fill="#f5a623"/>
+  <rect x="230" y="340" width="180" height="22" rx="11" fill="#6b4a2e" transform="rotate(-8 320 351)"/>
+  <rect x="230" y="350" width="180" height="22" rx="11" fill="#8b6a4a" transform="rotate(7 320 361)"/>
+  <text x="320" y="440" font-family="sans-serif" font-size="22" fill="#d8c9b0" text-anchor="middle">[仮画像] キャンプ・焚き火</text>
+</svg>

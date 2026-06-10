@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ▼ SEO（公開時にURLを差し替えてください） -->
+  <title>北の焚き火バッグ｜北海道産広葉樹の薪セット 税込1,800円｜北日本木材</title>
+  <meta name="description" content="北海道産広葉樹・含水率約10%の小割り薪5kg＋焚き付け材入り。これひとつで焚き火が始められる「北の焚き火バッグ」税込1,800円。バッグを持って来店すれば500円で薪詰め放題。期間限定フレコン薪の予約も受付中。店頭販売・北日本木材。">
+
+  <!-- ▼ OGP（公開時にog:url / og:imageを本番のURLに差し替えてください） -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="北日本木材">
+  <meta property="og:title" content="北の焚き火バッグ｜北海道産広葉樹の薪セット｜北日本木材">
+  <meta property="og:description" content="袋を開けたら、もう焚き火。小割り薪5kg＋焚き付け材入りで税込1,800円。2回目からはバッグ持参で500円詰め放題。期間限定フレコン薪も予約受付中。">
+  <meta property="og:url" content="https://northjpn.co.jp/lp/">
+  <meta property="og:image" content="https://northjpn.co.jp/lp/images/ogp.jpg">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       カラー・タイポ・余白の設計
+       - brown   : 薪・木目（信頼感のベース）
+       - orange  : 炎（CTA・アクセント専用）
+       - charcoal: 炭・薪ストーブ（テキスト・締め色）
+       - bg      : 白〜生成り（親しみやすさ）
+       ============================================================ */
+    :root {
+      --brown-dark:  #5a4632;
+      --brown:       #6b4a2e;
+      --brown-light: #8b6a4a;
+      --orange:      #d96323;
+      --orange-bright: #e8702a;
+      --amber:       #f5a623;
+      --charcoal:    #2e2a26;
+      --cream:       #faf6ef;
+      --beige:       #f5efe3;
+      --beige-deep:  #ece3d2;
+      --white:       #ffffff;
+      --line:        #e0d5c2;
+
+      --font-body: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      --font-display: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+
+      /* 余白スケール（8pxベース） */
+      --space-1: 8px;
+      --space-2: 16px;
+      --space-3: 24px;
+      --space-4: 40px;
+      --space-5: 64px;
+      --space-6: 96px;
+
+      --radius: 14px;
+      --maxw: 1080px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      /* 固定ヘッダー分、アンカー位置をずらす */
+      scroll-padding-top: 72px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--charcoal);
+      background: var(--cream);
+      line-height: 1.85;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+
+    a { color: var(--orange); }
+
+    .container {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 var(--space-3);
+    }
+
+    /* スクリーンリーダー用 */
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px;
+      margin: -1px; padding: 0; overflow: hidden;
+      clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+
+    .skip-link {
+      position: absolute; left: -9999px; top: 0;
+      background: var(--charcoal); color: #fff;
+      padding: 10px 16px; z-index: 200; border-radius: 0 0 8px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    :focus-visible {
+      outline: 3px solid var(--orange-bright);
+      outline-offset: 2px;
+    }
+
+    /* ---------- ボタン ---------- */
+    .btn {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      border-radius: 999px;
+      padding: 16px 32px;
+      font-size: 1.05rem;
+      line-height: 1.4;
+      transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(217, 99, 35, .35);
+    }
+    .btn-primary:hover { background: var(--orange-bright); }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--brown);
+      border: 2px solid var(--brown);
+    }
+    .btn-secondary:hover { background: var(--beige); }
+
+    .btn-ghost-light {
+      background: rgba(255,255,255,.12);
+      color: #fff;
+      border: 2px solid rgba(255,255,255,.85);
+    }
+    .btn-ghost-light:hover { background: rgba(255,255,255,.22); }
+
+    /* ---------- 固定ヘッダー ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 246, 239, .94);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      min-height: 64px;
+    }
+    .site-logo {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: var(--charcoal);
+      text-decoration: none;
+      letter-spacing: .04em;
+    }
+    .site-logo small {
+      display: block;
+      font-size: .65rem;
+      font-weight: 700;
+      color: var(--brown-light);
+      letter-spacing: .12em;
+    }
+    .header-cta {
+      display: flex;
+      gap: 10px;
+    }
+    .header-cta .btn {
+      padding: 9px 18px;
+      font-size: .85rem;
+      box-shadow: none;
+    }
+
+    /* ---------- セクション共通 ---------- */
+    section { padding: var(--space-6) 0; }
+
+    .section-label {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      color: var(--orange);
+      border: 1px solid var(--orange);
+      border-radius: 999px;
+      padding: 4px 16px;
+      margin-bottom: var(--space-2);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 4.2vw, 2.3rem);
+      font-weight: 900;
+      line-height: 1.45;
+      margin: 0 0 var(--space-2);
+      color: var(--charcoal);
+    }
+
+    .section-lead {
+      max-width: 640px;
+      margin: 0 auto var(--space-4);
+      color: var(--brown-dark);
+    }
+
+    .text-center { text-align: center; }
+    .text-center .section-lead { margin-left: auto; margin-right: auto; }
+
+    /* ============================================================
+       1. ファーストビュー
+       ============================================================ */
+    .hero {
+      position: relative;
+      color: #fff;
+      padding: 0;
+      background: var(--charcoal);
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+    }
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(30,25,20,.55) 0%, rgba(30,25,20,.35) 45%, rgba(30,25,20,.78) 100%);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      padding: clamp(88px, 14vw, 160px) 0 clamp(64px, 9vw, 110px);
+      max-width: 760px;
+    }
+    .hero-badge {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: .85rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      background: rgba(232, 112, 42, .92);
+      border-radius: 999px;
+      padding: 6px 18px;
+      margin-bottom: var(--space-3);
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 6.2vw, 3.4rem);
+      font-weight: 900;
+      line-height: 1.4;
+      margin: 0 0 var(--space-2);
+      text-shadow: 0 2px 18px rgba(0,0,0,.45);
+    }
+    .hero-sub {
+      font-size: clamp(.95rem, 2.4vw, 1.15rem);
+      line-height: 2;
+      margin: 0 0 var(--space-3);
+      color: #f3ecdf;
+      text-shadow: 0 1px 10px rgba(0,0,0,.5);
+    }
+    .hero-price {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      background: rgba(255,255,255,.95);
+      color: var(--charcoal);
+      border-radius: var(--radius);
+      padding: 12px 22px;
+      margin-bottom: var(--space-3);
+    }
+    .hero-price .name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: .9rem;
+    }
+    .hero-price .num {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(1.6rem, 4.5vw, 2.1rem);
+      color: var(--orange);
+      line-height: 1;
+    }
+    .hero-price .tax { font-size: .8rem; color: var(--brown-dark); }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    /* ============================================================
+       2. 商品紹介
+       ============================================================ */
+    .product { background: var(--white); }
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-5);
+      align-items: center;
+    }
+    .product-photo img {
+      border-radius: var(--radius);
+      box-shadow: 0 14px 40px rgba(90, 70, 50, .18);
+    }
+    .product-name-sub {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--brown-light);
+      letter-spacing: .08em;
+      margin: 0 0 4px;
+      font-size: .9rem;
+    }
+    .product h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 900;
+      margin: 0 0 var(--space-2);
+      line-height: 1.4;
+    }
+    .product-price {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.9rem;
+      color: var(--orange);
+      margin: 0 0 var(--space-2);
+    }
+    .product-price small { font-size: .9rem; color: var(--brown-dark); font-weight: 700; }
+    .product-points {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 var(--space-3);
+      display: grid;
+      gap: 10px;
+    }
+    .product-points li {
+      position: relative;
+      padding-left: 34px;
+      font-weight: 500;
+    }
+    .product-points li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 24px;
+      height: 24px;
+      margin-top: 5px;
+      border-radius: 50%;
+      background: var(--beige-deep);
+      color: var(--orange);
+      font-weight: 900;
+      font-size: .85rem;
+      display: grid;
+      place-items: center;
+      line-height: 1;
+    }
+    .product-note {
+      font-size: .85rem;
+      color: var(--brown-light);
+      margin: var(--space-2) 0 0;
+    }
+
+    /* ============================================================
+       3. 選ばれる理由（カード）
+       ============================================================ */
+    .reasons { background: var(--beige); }
+    .reason-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: var(--space-3);
+    }
+    .reason-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: var(--space-3);
+      box-shadow: 0 4px 16px rgba(90, 70, 50, .08);
+      border-top: 4px solid var(--orange);
+    }
+    .reason-card .icon {
+      font-size: 2rem;
+      line-height: 1;
+      margin-bottom: var(--space-2);
+    }
+    .reason-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 0 0 var(--space-1);
+      line-height: 1.5;
+    }
+    .reason-card p {
+      margin: 0;
+      font-size: .92rem;
+      color: var(--brown-dark);
+    }
+
+    /* ============================================================
+       4. おかわりサービス
+       ============================================================ */
+    .okawari { background: var(--white); }
+    .okawari-box {
+      background: linear-gradient(135deg, var(--beige) 0%, var(--beige-deep) 100%);
+      border-radius: calc(var(--radius) * 1.5);
+      padding: var(--space-4);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-4);
+      align-items: center;
+      border: 1px solid var(--line);
+    }
+    .okawari-box img { border-radius: var(--radius); }
+    .okawari-price {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      color: var(--orange);
+      margin: 0 0 var(--space-1);
+      line-height: 1.3;
+    }
+    .okawari-price small { font-size: 1rem; color: var(--charcoal); }
+    .okawari-steps {
+      counter-reset: step;
+      list-style: none;
+      padding: 0;
+      margin: var(--space-3) 0 0;
+      display: grid;
+      gap: var(--space-2);
+    }
+    .okawari-steps li {
+      counter-increment: step;
+      position: relative;
+      padding-left: 48px;
+      font-weight: 500;
+    }
+    .okawari-steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: #fff;
+      font-family: var(--font-display);
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+    }
+    .okawari-steps li span {
+      display: block;
+      font-size: .85rem;
+      font-weight: 400;
+      color: var(--brown-light);
+    }
+
+    /* ============================================================
+       5. 利用シーン
+       ============================================================ */
+    .scenes { background: var(--beige); }
+    .scene-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: var(--space-3);
+    }
+    .scene-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(90, 70, 50, .08);
+    }
+    .scene-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .scene-card .body { padding: var(--space-2) var(--space-3) var(--space-3); }
+    .scene-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+    }
+    .scene-card p { margin: 0; font-size: .9rem; color: var(--brown-dark); }
+
+    /* ============================================================
+       6. フレコン薪
+       ============================================================ */
+    .frecon {
+      background: var(--charcoal);
+      color: #f3ecdf;
+    }
+    .frecon .section-label {
+      color: var(--amber);
+      border-color: var(--amber);
+    }
+    .frecon .section-title { color: #fff; }
+    .frecon-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-5);
+      align-items: center;
+    }
+    .frecon-grid img {
+      border-radius: var(--radius);
+      box-shadow: 0 14px 40px rgba(0,0,0,.4);
+    }
+    .frecon-price {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      color: var(--amber);
+      margin: 0 0 var(--space-2);
+      line-height: 1.2;
+    }
+    .frecon-price small { font-size: 1rem; color: #d8c9b0; }
+    .frecon-points {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 var(--space-3);
+      display: grid;
+      gap: 12px;
+    }
+    .frecon-points li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .frecon-points .mark {
+      flex: none;
+      margin-top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+    .frecon-note { font-size: .85rem; color: #c9bda6; }
+
+    /* ============================================================
+       7. 予約フォーム
+       ============================================================ */
+    .reserve { background: var(--beige-deep); }
+    .form-card {
+      background: var(--white);
+      border-radius: calc(var(--radius) * 1.5);
+      padding: var(--space-4);
+      max-width: 720px;
+      margin: 0 auto;
+      box-shadow: 0 10px 30px rgba(90, 70, 50, .12);
+    }
+    .form-notice {
+      background: var(--beige);
+      border-left: 4px solid var(--orange);
+      border-radius: 6px;
+      padding: var(--space-2) var(--space-3);
+      font-size: .9rem;
+      margin-bottom: var(--space-3);
+    }
+    .form-row { margin-bottom: var(--space-3); }
+    .form-row > label,
+    .form-row > fieldset > legend {
+      display: block;
+      font-weight: 700;
+      font-size: .95rem;
+      margin-bottom: 8px;
+    }
+    .required-mark {
+      display: inline-block;
+      background: var(--orange);
+      color: #fff;
+      font-size: .68rem;
+      font-weight: 700;
+      border-radius: 4px;
+      padding: 1px 7px;
+      margin-left: 8px;
+      vertical-align: 2px;
+    }
+    .optional-mark {
+      display: inline-block;
+      background: #b3a489;
+      color: #fff;
+      font-size: .68rem;
+      font-weight: 700;
+      border-radius: 4px;
+      padding: 1px 7px;
+      margin-left: 8px;
+      vertical-align: 2px;
+    }
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      font: inherit;
+      padding: 12px 14px;
+      border: 2px solid var(--line);
+      border-radius: 10px;
+      background: var(--cream);
+      color: var(--charcoal);
+      transition: border-color .15s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--orange);
+      outline: none;
+      background: #fff;
+    }
+    fieldset {
+      border: none;
+      padding: 0;
+      margin: 0;
+    }
+    .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .radio-pill {
+      position: relative;
+    }
+    .radio-pill input {
+      position: absolute;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      cursor: pointer;
+    }
+    .radio-pill span {
+      display: inline-block;
+      border: 2px solid var(--line);
+      border-radius: 999px;
+      padding: 9px 22px;
+      font-weight: 500;
+      background: var(--cream);
+      transition: all .15s ease;
+    }
+    .radio-pill input:checked + span {
+      border-color: var(--orange);
+      background: #fdf0e6;
+      color: var(--orange);
+      font-weight: 700;
+    }
+    .radio-pill input:focus-visible + span {
+      outline: 3px solid var(--orange-bright);
+      outline-offset: 2px;
+    }
+    .field-error {
+      display: none;
+      color: #c0392b;
+      font-size: .85rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+    .form-row.has-error .field-error { display: block; }
+    .form-row.has-error input,
+    .form-row.has-error select,
+    .form-row.has-error textarea { border-color: #c0392b; }
+    .form-submit {
+      text-align: center;
+      margin-top: var(--space-4);
+    }
+    .form-submit .btn { width: 100%; max-width: 380px; font-size: 1.15rem; }
+    .form-submit p {
+      font-size: .82rem;
+      color: var(--brown-light);
+      margin-top: var(--space-2);
+    }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: var(--space-4) var(--space-2);
+    }
+    .form-success.is-visible { display: block; }
+    .form-success .mark {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto var(--space-3);
+      border-radius: 50%;
+      background: var(--orange);
+      color: #fff;
+      font-size: 2.2rem;
+      display: grid;
+      place-items: center;
+    }
+    .form-success h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      margin: 0 0 var(--space-2);
+    }
+
+    /* ============================================================
+       8. 購入・受け取り案内
+       ============================================================ */
+    .access { background: var(--white); }
+    .access-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-4);
+      align-items: start;
+    }
+    .access-list {
+      display: grid;
+      gap: var(--space-2);
+    }
+    .access-item {
+      background: var(--beige);
+      border-radius: var(--radius);
+      padding: var(--space-3);
+    }
+    .access-item h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .access-item p { margin: 0; font-size: .92rem; color: var(--brown-dark); }
+    .company-card {
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      padding: var(--space-3);
+    }
+    .company-card h3 {
+      font-family: var(--font-display);
+      margin: 0 0 var(--space-2);
+      font-size: 1.15rem;
+    }
+    .company-card dl {
+      margin: 0;
+      display: grid;
+      grid-template-columns: 6em 1fr;
+      gap: 10px 14px;
+      font-size: .95rem;
+    }
+    .company-card dt { font-weight: 700; color: var(--brown); }
+    .company-card dd { margin: 0; }
+    .company-card .tel-link {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.3rem;
+      color: var(--orange);
+      text-decoration: none;
+    }
+
+    /* ============================================================
+       9. 最後のCTA
+       ============================================================ */
+    .final-cta {
+      background: linear-gradient(160deg, var(--brown-dark) 0%, var(--brown) 60%, #4a3826 100%);
+      color: #fff;
+      text-align: center;
+    }
+    .final-cta .section-title { color: #fff; }
+    .final-cta p { color: #ecdfc9; max-width: 560px; margin: 0 auto var(--space-4); }
+    .final-cta-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      max-width: 420px;
+      margin: 0 auto;
+    }
+    .final-cta-buttons .btn { width: 100%; }
+
+    /* ---------- フッター ---------- */
+    .site-footer {
+      background: var(--charcoal);
+      color: #b9ae9d;
+      text-align: center;
+      padding: var(--space-4) 0;
+      font-size: .82rem;
+    }
+    .site-footer .name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: #f0e7d8;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    /* ============================================================
+       レスポンシブ（モバイル優先の調整）
+       ============================================================ */
+    @media (max-width: 820px) {
+      section { padding: var(--space-5) 0; }
+      .product-grid,
+      .okawari-box,
+      .frecon-grid,
+      .access-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-4);
+      }
+      .header-cta .btn-secondary { display: none; } /* スマホでは予約CTAのみ */
+      .hero-cta .btn { flex: 1 1 100%; }
+      .form-card { padding: var(--space-3); }
+      .company-card dl { grid-template-columns: 5.5em 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn, .radio-pill span { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <!-- ▼ 固定ヘッダー -->
+  <header class="site-header">
+    <div class="container">
+      <a class="site-logo" href="#top">
+        北日本木材
+        <small>KITANIHON MOKUZAI - HOKKAIDO</small>
+      </a>
+      <nav class="header-cta" aria-label="主要な行き先">
+        <a class="btn btn-secondary" href="#access">店舗案内</a>
+        <a class="btn btn-primary" href="#reserve">フレコン薪を予約</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================================================
+         1. ファーストビュー
+         ============================================================ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true">
+        <!-- ▼ 差し替え：メインビジュアル -->
+        <img src="images/hero.svg" alt="">
+      </div>
+      <div class="container">
+        <div class="hero-inner">
+          <p class="hero-badge">北海道産広葉樹・含水率約10%</p>
+          <h1 id="hero-title">袋を開けたら、<br>もう焚き火。</h1>
+          <p class="hero-sub">
+            小割り薪5kgに焚き付け材まで入った、オールインワンの薪バッグ。<br>
+            火がつきやすく、はぜにくく、煤も出にくい。<br>
+            焚き火も、薪ストーブも、サウナも、これひとつで始められます。
+          </p>
+          <p class="hero-price">
+            <span class="name">北の焚き火バッグ</span>
+            <span class="num">1,800<small>円</small></span>
+            <span class="tax">（税込）</span>
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#product">商品をくわしく見る</a>
+            <a class="btn btn-ghost-light" href="#frecon">期間限定のフレコン薪を見る</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         2. 商品紹介
+         ============================================================ -->
+    <section class="product" id="product" aria-labelledby="product-title">
+      <div class="container">
+        <div class="product-grid">
+          <div class="product-photo">
+            <!-- ▼ 差し替え：商品写真 -->
+            <img src="images/product-bag.svg" alt="北の焚き火バッグ。オリジナルバッグに小割り薪5kgと焚き付け材が入った商品の写真">
+          </div>
+          <div>
+            <span class="section-label">MAIN PRODUCT</span>
+            <p class="product-name-sub">北日本木材の薪 オールインワンセット</p>
+            <h2 id="product-title">北の焚き火バッグ</h2>
+            <p class="product-price">1,800円 <small>（税込）</small></p>
+            <p>
+              「薪と焚き付け、別々に買うのが面倒」「どれを選べばいいかわからない」。
+              そんな声から生まれた、<strong>これひとつで火が起こせる薪セット</strong>です。
+              キャンプ場に向かう途中、そのまま店頭で買って車に積めばOK。
+            </p>
+            <ul class="product-points">
+              <li>扱いやすい<strong>小割り薪 5kg</strong>（北海道産広葉樹）</li>
+              <li><strong>焚き付け材入り</strong>。着火剤いらずで初心者でも火起こし簡単</li>
+              <li>持ち運びやすい<strong>オリジナルバッグ入り</strong></li>
+              <li>焚き火・薪ストーブ・サウナ、どれにも使える</li>
+              <li>使い終わったバッグは「おかわりサービス」で何度でも活躍</li>
+            </ul>
+            <a class="btn btn-primary" href="#access">店頭で実物を見る</a>
+            <p class="product-note">※ 店頭販売のみ。ネット販売は行っておりません。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. 選ばれる理由
+         ============================================================ -->
+    <section class="reasons" id="reasons" aria-labelledby="reasons-title">
+      <div class="container text-center">
+        <span class="section-label">REASON</span>
+        <h2 class="section-title" id="reasons-title">木材会社の薪が、選ばれる理由</h2>
+        <p class="section-lead">
+          北日本木材は北海道の木材会社。木を知り尽くしたプロが、薪に向く広葉樹を選び、しっかり乾燥させてからお渡ししています。
+        </p>
+        <div class="reason-cards">
+          <div class="reason-card">
+            <div class="icon" aria-hidden="true">🌳</div>
+            <h3>北海道産広葉樹</h3>
+            <p>火持ちが良く焚き火に向く広葉樹だけを使用。地元の山の木を、地元の木材会社が薪にしています。</p>
+          </div>
+          <div class="reason-card">
+            <div class="icon" aria-hidden="true">💧</div>
+            <h3>含水率 約10%</h3>
+            <p>一般に「よく乾いた薪」とされる水準をさらに下回る乾燥度。数字で確かめた、よく燃える薪です。</p>
+          </div>
+          <div class="reason-card">
+            <div class="icon" aria-hidden="true">🔥</div>
+            <h3>すぐ火がつく</h3>
+            <p>よく乾いた小割り薪と焚き付け材のセットだから、着火がスムーズ。火起こしが苦手な方にこそ。</p>
+          </div>
+          <div class="reason-card">
+            <div class="icon" aria-hidden="true">✨</div>
+            <h3>はぜにくく、煤が出にくい</h3>
+            <p>水分が少ないから火の粉が飛びにくく、煤も出にくい。テントの近くでも、ストーブのガラスにも安心。</p>
+          </div>
+          <div class="reason-card">
+            <div class="icon" aria-hidden="true">🏕️</div>
+            <h3>焚き火・薪ストーブ・サウナに</h3>
+            <p>用途を選ばない万能サイズの小割り。アウトドアから自宅の薪ストーブ、サウナストーブまで対応します。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. おかわりサービス
+         ============================================================ -->
+    <section class="okawari" id="okawari" aria-labelledby="okawari-title">
+      <div class="container">
+        <div class="text-center">
+          <span class="section-label">OKAWARI</span>
+          <h2 class="section-title" id="okawari-title">2回目からは、バッグを持って「おかわり」。</h2>
+          <p class="section-lead">
+            薪を使い終わっても、バッグは捨てないでください。<br>
+            オリジナルバッグを持ってご来店いただくと——
+          </p>
+        </div>
+        <div class="okawari-box">
+          <div>
+            <!-- ▼ 差し替え：おかわりサービスの写真 -->
+            <img src="images/okawari.svg" alt="オリジナルバッグを持って来店し、店頭で薪を詰め放題にしている様子のイメージ">
+          </div>
+          <div>
+            <p class="okawari-price">500円<small>（税込）で薪詰め放題</small></p>
+            <p>
+              バッグに入るだけ、何度でも。キャンプの前日にふらっと寄って補充したり、
+              週末の焚き火のためにストックしたり。
+              <strong>使えば使うほどお得になる</strong>、リピーターさんのための仕組みです。
+            </p>
+            <ol class="okawari-steps">
+              <li>薪を使い切る<span>バッグは取っておいてください</span></li>
+              <li>バッグを持って来店<span>手ぶらでOK、予約も不要</span></li>
+              <li>500円で詰め放題<span>入るだけ詰めて、また焚き火へ</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5. 利用シーン
+         ============================================================ -->
+    <section class="scenes" id="scenes" aria-labelledby="scenes-title">
+      <div class="container text-center">
+        <span class="section-label">SCENE</span>
+        <h2 class="section-title" id="scenes-title">この薪が、活きる場所。</h2>
+        <p class="section-lead">よく乾いた北海道産広葉樹は、火を使うあらゆるシーンで頼りになります。</p>
+        <div class="scene-grid">
+          <div class="scene-card">
+            <!-- ▼ 差し替え：キャンプ・焚き火の写真 -->
+            <img src="images/scene-campfire.svg" alt="夜のキャンプ場で焚き火を囲んでいる様子">
+            <div class="body">
+              <h3>キャンプ・焚き火</h3>
+              <p>はぜにくいからテントサイトでも安心。火の粉を気にせず、炎との時間に集中できます。</p>
+            </div>
+          </div>
+          <div class="scene-card">
+            <!-- ▼ 差し替え：薪ストーブの写真 -->
+            <img src="images/scene-stove.svg" alt="薪ストーブの中で薪が燃えている様子">
+            <div class="body">
+              <h3>薪ストーブ</h3>
+              <p>煤が出にくいので、ガラスや煙突の汚れを抑えられます。焚き付け用の細割りとしても優秀。</p>
+            </div>
+          </div>
+          <div class="scene-card">
+            <!-- ▼ 差し替え：サウナの写真 -->
+            <img src="images/scene-sauna.svg" alt="薪式サウナストーブから蒸気が上がっている様子">
+            <div class="body">
+              <h3>サウナ</h3>
+              <p>火力の立ち上がりが早い乾燥薪は、薪サウナとの相性抜群。テントサウナにもどうぞ。</p>
+            </div>
+          </div>
+          <div class="scene-card">
+            <!-- ▼ 差し替え：庭先での火起こしの写真 -->
+            <img src="images/scene-garden.svg" alt="庭先の焚き火台で火を起こしている様子">
+            <div class="body">
+              <h3>庭先・アウトドア</h3>
+              <p>自宅の庭でのファイヤーピットやBBQの火起こしに。小割りだから扱いやすく、後始末もラク。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         6. 期間限定 フレコン薪
+         ============================================================ -->
+    <section class="frecon" id="frecon" aria-labelledby="frecon-title">
+      <div class="container">
+        <div class="frecon-grid">
+          <div>
+            <span class="section-label">期間限定・予約販売</span>
+            <h2 class="section-title" id="frecon-title">たっぷり使う方へ。<br>フレコン薪、予約受付中。</h2>
+            <p class="frecon-price">19,800円 <small>（税込）</small></p>
+            <ul class="frecon-points">
+              <li><span class="mark" aria-hidden="true"></span><div>薪ストーブのワンシーズン分や、サウナ施設・頻繁にキャンプへ行く方に向けた<strong>フレコンバッグ入りの大容量パック</strong>です。</div></li>
+              <li><span class="mark" aria-hidden="true"></span><div><strong>期間限定の予約販売</strong>。数に限りがあるため、下の予約フォームからお申し込みください。</div></li>
+              <li><span class="mark" aria-hidden="true"></span><div>受け取りは<strong>会社での店頭受け取り</strong>、または<strong>当社から半径30km圏内のお客様へは送料無料で配送</strong>いたします。</div></li>
+            </ul>
+            <a class="btn btn-primary" href="#reserve">フレコン薪を予約する</a>
+            <p class="frecon-note" style="margin-top:16px;">
+              ※ フォーム送信の時点では予約は確定しません。内容確認後、担当者よりご連絡いたします。
+            </p>
+          </div>
+          <div>
+            <!-- ▼ 差し替え：フレコン薪の写真 -->
+            <img src="images/frecon.svg" alt="フレコンバッグにたっぷり詰まった薪の写真">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         7. 予約フォーム
+         ============================================================ -->
+    <section class="reserve" id="reserve" aria-labelledby="reserve-title">
+      <div class="container text-center">
+        <span class="section-label">RESERVATION</span>
+        <h2 class="section-title" id="reserve-title">フレコン薪 予約フォーム</h2>
+        <p class="section-lead">
+          以下のフォームをご入力ください。<strong>送信後すぐに予約確定とはなりません。</strong><br>
+          内容を確認のうえ、担当者よりご希望の方法でご連絡いたします。
+        </p>
+      </div>
+      <div class="container">
+        <div class="form-card">
+
+          <form id="reserve-form" novalidate>
+            <p class="form-notice">
+              「<span lang="en">*</span> 必須」の項目はすべてご入力ください。
+              配送をご希望の場合、送料無料の対象は当社から半径30km圏内です。圏外の場合はご相談ください。
+            </p>
+
+            <div class="form-row" data-field>
+              <label for="f-name">お名前 <span class="required-mark">必須</span></label>
+              <input type="text" id="f-name" name="name" autocomplete="name" required
+                     placeholder="例）木材 太郎" aria-describedby="err-name">
+              <p class="field-error" id="err-name">お名前を入力してください。</p>
+            </div>
+
+            <div class="form-row" data-field>
+              <label for="f-tel">電話番号 <span class="required-mark">必須</span></label>
+              <input type="tel" id="f-tel" name="tel" autocomplete="tel" required
+                     inputmode="tel" placeholder="例）000-0000-0000" aria-describedby="err-tel">
+              <p class="field-error" id="err-tel">電話番号を半角数字（ハイフン可）で入力してください。</p>
+            </div>
+
+            <div class="form-row" data-field>
+              <label for="f-email">メールアドレス <span class="required-mark">必須</span></label>
+              <input type="email" id="f-email" name="email" autocomplete="email" required
+                     inputmode="email" placeholder="例）example@example.com" aria-describedby="err-email">
+              <p class="field-error" id="err-email">メールアドレスの形式が正しくありません。</p>
+            </div>
+
+            <div class="form-row" data-field>
+              <label for="f-address">住所 <span class="required-mark">必須</span></label>
+              <input type="text" id="f-address" name="address" autocomplete="street-address" required
+                     placeholder="例）北海道〇〇市〇〇町0-0-0" aria-describedby="err-address">
+              <p class="field-error" id="err-address">住所を入力してください。</p>
+            </div>
+
+            <div class="form-row" data-field>
+              <label for="f-qty">希望数量 <span class="required-mark">必須</span></label>
+              <select id="f-qty" name="quantity" required aria-describedby="err-qty">
+                <option value="">選択してください</option>
+                <option value="1">1袋</option>
+                <option value="2">2袋</option>
+                <option value="3">3袋</option>
+                <option value="4以上">4袋以上（備考欄にご記入ください）</option>
+              </select>
+              <p class="field-error" id="err-qty">希望数量を選択してください。</p>
+            </div>
+
+            <div class="form-row" data-field>
+              <fieldset aria-describedby="err-receive">
+                <legend>受け取り方法 <span class="required-mark">必須</span></legend>
+                <div class="radio-group">
+                  <label class="radio-pill">
+                    <input type="radio" name="receive" value="店頭受け取り" required>
+                    <span>店頭受け取り</span>
+                  </label>
+                  <label class="radio-pill">
+                    <input type="radio" name="receive" value="配送希望">
+                    <span>配送希望（30km圏内送料無料）</span>
+                  </label>
+                </div>
+              </fieldset>
+              <p class="field-error" id="err-receive">受け取り方法を選択してください。</p>
+            </div>
+
+            <div class="form-row" data-field>
+              <fieldset aria-describedby="err-contact">
+                <legend>希望連絡方法 <span class="required-mark">必須</span></legend>
+                <div class="radio-group">
+                  <label class="radio-pill">
+                    <input type="radio" name="contact" value="電話" required>
+                    <span>電話</span>
+                  </label>
+                  <label class="radio-pill">
+                    <input type="radio" name="contact" value="メール">
+                    <span>メール</span>
+                  </label>
+                </div>
+              </fieldset>
+              <p class="field-error" id="err-contact">希望連絡方法を選択してください。</p>
+            </div>
+
+            <div class="form-row" data-field>
+              <label for="f-note">備考欄 <span class="optional-mark">任意</span></label>
+              <textarea id="f-note" name="note" rows="4"
+                        placeholder="ご希望の受け取り時期、数量のご相談、配送先の補足などがあればご記入ください。"></textarea>
+            </div>
+
+            <div class="form-submit">
+              <button type="submit" class="btn btn-primary">この内容で予約を申し込む</button>
+              <p>※ 送信後、内容確認のうえ担当者よりご連絡いたします。この時点では予約は確定していません。</p>
+            </div>
+          </form>
+
+          <!-- 送信完了メッセージ（JSで表示） -->
+          <div class="form-success" id="form-success" role="status" tabindex="-1">
+            <div class="mark" aria-hidden="true">✓</div>
+            <h3>ご予約内容を受け付けました。</h3>
+            <p>内容を確認後、担当者よりご連絡いたします。<br>しばらくお待ちください。</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         8. 購入・受け取り案内
+         ============================================================ -->
+    <section class="access" id="access" aria-labelledby="access-title">
+      <div class="container">
+        <div class="text-center">
+          <span class="section-label">SHOP INFO</span>
+          <h2 class="section-title" id="access-title">ご購入は、店頭で。</h2>
+          <p class="section-lead">
+            北日本木材の薪は<strong>ネット販売を行っていません</strong>。<br>
+            実物の薪とバッグを、ぜひ店頭で手に取ってお選びください。
+          </p>
+        </div>
+        <div class="access-grid">
+          <div class="access-list">
+            <div class="access-item">
+              <h3><span aria-hidden="true">🏪</span>北の焚き火バッグは店頭販売</h3>
+              <p>予約不要です。営業時間内にそのままお越しください。おかわりサービス（500円詰め放題）はオリジナルバッグをお持ちのうえご来店ください。</p>
+            </div>
+            <div class="access-item">
+              <h3><span aria-hidden="true">📋</span>フレコン薪は予約制</h3>
+              <p>期間限定・数量限定のため、上の予約フォームまたはお電話でお申し込みください。内容確認後に担当者からご連絡し、お渡し日を調整します。</p>
+            </div>
+            <div class="access-item">
+              <h3><span aria-hidden="true">🚚</span>配送は半径30km圏内が送料無料</h3>
+              <p>フレコン薪は、当社から半径30km圏内のお客様に限り送料無料で配送します。圏外への配送はお問い合わせください。</p>
+            </div>
+            <div class="access-item">
+              <h3><span aria-hidden="true">💬</span>わからないことは、お気軽に</h3>
+              <p>在庫状況・薪の選び方・受け取りのご相談など、お電話またはご来店時にお気軽にお尋ねください。</p>
+            </div>
+          </div>
+
+          <!-- ▼ 公開前に実際の会社情報へ差し替えてください -->
+          <div class="company-card">
+            <h3>北日本木材株式会社</h3>
+            <dl>
+              <dt>住所</dt>
+              <dd>〒000-0000<br>北海道〇〇市〇〇町〇〇</dd>
+              <dt>電話</dt>
+              <dd><a class="tel-link" href="tel:0000000000">000-0000-0000</a></dd>
+              <dt>営業時間</dt>
+              <dd>00:00〜00:00</dd>
+              <dt>定休日</dt>
+              <dd>〇曜日</dd>
+              <dt>駐車場</dt>
+              <dd>あり（お車でそのままお越しいただけます）</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         9. 最後のCTA
+         ============================================================ -->
+    <section class="final-cta" aria-labelledby="final-title">
+      <div class="container">
+        <span class="section-label" style="color:#f5a623;border-color:#f5a623;">LET'S GO</span>
+        <h2 class="section-title" id="final-title">次の焚き火は、<br>北日本木材の薪で。</h2>
+        <p>
+          よく乾いた北海道産広葉樹の薪が、店頭でお待ちしています。<br>
+          キャンプの前に、サウナの前に、ふらっとお立ち寄りください。
+        </p>
+        <div class="final-cta-buttons">
+          <a class="btn btn-primary" href="#access">まずは店頭で薪バッグを見る</a>
+          <a class="btn btn-ghost-light" href="#reserve">フレコン薪を予約する</a>
+          <a class="btn btn-ghost-light" href="tel:0000000000">電話で問い合わせる（000-0000-0000）</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="name">北日本木材株式会社</p>
+      <p>〒000-0000 北海道〇〇市〇〇町〇〇｜TEL 000-0000-0000</p>
+      <p>© 2026 Kitanihon Mokuzai Co., Ltd.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var form = document.getElementById("reserve-form");
+      var success = document.getElementById("form-success");
+
+      function setError(row, hasError) {
+        row.classList.toggle("has-error", hasError);
+        return !hasError;
+      }
+
+      function validateField(row) {
+        var input = row.querySelector("input, select, textarea");
+        if (!input) return true;
+
+        // ラジオグループはまとめて判定
+        if (input.type === "radio") {
+          var radios = row.querySelectorAll('input[type="radio"]');
+          var checked = Array.prototype.some.call(radios, function (r) { return r.checked; });
+          return setError(row, !checked);
+        }
+
+        var value = input.value.trim();
+
+        if (input.required && value === "") {
+          return setError(row, true);
+        }
+        if (input.type === "tel" && value !== "" && !/^[0-9０-９+\-() ]{8,}$/.test(value)) {
+          return setError(row, true);
+        }
+        if (input.type === "email" && value !== "" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+          return setError(row, true);
+        }
+        return setError(row, false);
+      }
+
+      // 入力し直したらエラー表示を消す
+      form.addEventListener("input", function (e) {
+        var row = e.target.closest("[data-field]");
+        if (row && row.classList.contains("has-error")) validateField(row);
+      });
+      form.addEventListener("change", function (e) {
+        var row = e.target.closest("[data-field]");
+        if (row) validateField(row);
+      });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        var rows = form.querySelectorAll("[data-field]");
+        var allValid = true;
+        var firstError = null;
+
+        rows.forEach(function (row) {
+          var ok = validateField(row);
+          if (!ok && !firstError) firstError = row;
+          allValid = allValid && ok;
+        });
+
+        if (!allValid) {
+          firstError.scrollIntoView({ behavior: "smooth", block: "center" });
+          var firstInput = firstError.querySelector("input, select, textarea");
+          if (firstInput) firstInput.focus({ preventScroll: true });
+          return;
+        }
+
+        // バックエンド送信は行わず、フロントで完了表示のみ
+        form.hidden = true;
+        success.classList.add("is-visible");
+        success.focus();
+        success.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    })();
+  </script>
+</body>
+</html>

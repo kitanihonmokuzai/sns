@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a2e24"/>
+      <stop offset="0.6" stop-color="#5a4632"/>
+      <stop offset="1" stop-color="#2e2a26"/>
+    </linearGradient>
+    <radialGradient id="fire" cx="0.5" cy="0.75" r="0.5">
+      <stop offset="0" stop-color="#f5a623" stop-opacity="0.85"/>
+      <stop offset="0.5" stop-color="#e8702a" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#e8702a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <circle cx="800" cy="780" r="420" fill="url(#fire)"/>
+  <g fill="none" stroke="#8b6a4a" stroke-opacity="0.35" stroke-width="3">
+    <path d="M0 180 Q 400 140 800 180 T 1600 170"/>
+    <path d="M0 260 Q 400 230 800 265 T 1600 255"/>
+    <path d="M0 350 Q 400 320 800 355 T 1600 340"/>
+  </g>
+  <text x="800" y="520" font-family="sans-serif" font-size="40" fill="#f5efe3" text-anchor="middle" opacity="0.8">[仮画像] 焚き火と薪バッグのメインビジュアル</text>
+  <text x="800" y="575" font-family="sans-serif" font-size="26" fill="#d8c9b0" text-anchor="middle" opacity="0.7">推奨：薪バッグ＋焚き火の写真（横長 1600×1000px 以上）</text>
+</svg>
