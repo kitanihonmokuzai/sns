@@ -85,53 +85,80 @@
     oval(bg,'#8f9eb1',215,348,103,8);
     for(let i=0;i<45;i++) oval(bg,'#c2d6e455',rand()*900,375+rand()*145,2+rand()*8,1.6);
     const stars=[[243,73],[304,88],[361,80],[414,101],[513,93],[499,152],[427,158]];
-    let progress=0;
+    let progress=0, nightTime=0;
     function scenery(dt) {
-      progress=still ? chapter() : Math.min(chapter(),progress+dt*1.5);
+      progress=still ? chapter() : Math.min(chapter(),progress+dt*(progress<2 ? .85 : .34));
       const stage=i=>Math.max(0,Math.min(1,progress-i));
       g.drawImage(forest,0,0);
       g.save();
-      const light=stage(0);
-      g.fillStyle=light ? '#ffcb72' : '#1c2331';
+      if(!still) nightTime+=dt;
+      const t=nightTime, light=stage(0);
+      if(!still){
+        for(let i=0;i<(window.knLite?15:36);i++){
+          const x=(i*137+15*Math.sin(t+i)+910)%900, y=(i*79+t*(15+i%5*5))%475;
+          oval(g,'#eef7ff88',x,y,1+i%3*.55,1+i%3*.55);
+        }
+        for(let i=0;i<9;i++){
+          const a=(t*.26+i/9)%1;
+          g.globalAlpha=light*.25*Math.sin(Math.PI*a);
+          oval(g,'#f5eee4',261+54*a+9*Math.sin(7*a+t),214-105*a,5+16*a,6+11*a);
+        }
+      }
+      g.globalAlpha=1;
+      g.fillStyle='#1c2331';
       for(let i=0;i<4;i++) g.fillRect(166+i%2*20,285+Math.floor(i/2)*19,16,15);
       g.globalAlpha=light;
+      g.fillStyle=light ? '#ffcb72' : '#1c2331';
+      for(let i=0;i<4;i++) g.fillRect(166+i%2*20,285+Math.floor(i/2)*19,16,15);
+      g.globalAlpha=light*(.93+.07*Math.cos(t*4));
       const halo=g.createRadialGradient(184,303,2,184,303,94);
       halo.addColorStop(0,'#ffca67bd');halo.addColorStop(1,'#ff9d3000');
       g.fillStyle=halo;g.fillRect(88,207,192,192);
       // キタキツネの白い胸と尾先
       const fox=stage(1);
-      g.globalAlpha=fox;g.translate(704+94*(1-fox)**2,418);
+      g.globalAlpha=fox;g.translate(704+94*(1-fox)**2,418-7*Math.sin(fox*Math.PI*3)**2);
       oval(g,'#18212e99',12,7,86,10);
+      g.save();
+      g.rotate(.13*Math.sin(t*2.3));
       oval(g,'#cd531d',57,-24,55,19,-.38);
       oval(g,'#fff0d2',99,-43,18,14,-.6);
+      g.restore();
       oval(g,'#ed7524',0,-40,33,48);
       oval(g,'#ffedcd',-8,-36,17,32);
       for(const x of [-20,10]) oval(g,'#35212a',x,-7,8,15);
+      const reveal=stage(2);
+      g.translate(-10,-68);
+      g.rotate(-.23*reveal+.045*Math.sin(t*1.8));
+      g.translate(10,68);
       polygon(g,'#f68125',[[-48,-136],[-14,-115],[29,-139],[24,-90],[-42,-89]]);
       polygon(g,'#652f2a',[[-41,-124],[-22,-109],[-36,-102]]);
       polygon(g,'#652f2a',[[21,-127],[4,-109],[19,-102]]);
       oval(g,'#f58329',-10,-91,40,32);
       polygon(g,'#ffefd7',[[-51,-92],[-15,-77],[30,-94],[-14,-58]]);
-      for(const x of [-32,6]) oval(g,'#251921',x,-93,3.5,5);
+      for(const x of [-32,6]) oval(g,'#251921',x,-93,3.5,still?5:Math.min(5,.65+55*Math.abs(t%4-2)));
       oval(g,'#251921',-15,-76,6,4);
       g.restore();
-      const reveal=stage(2);
       if(!reveal) return;
       g.save();g.strokeStyle='#ffe2a5';g.lineWidth=2;
       stars.forEach(([x,y],i)=>{
-        g.globalAlpha=Math.max(0,Math.min(1,reveal*8-i));
+        const a=Math.max(0,Math.min(1,reveal*8-i));
+        g.globalAlpha=a;
         const [u,v]=stars[i-1]||stars[0];
-        g.beginPath();g.moveTo(u,v);g.lineTo(x,y);
-        if(i===6)g.lineTo(...stars[3]);
+        g.beginPath();g.moveTo(u,v);g.lineTo(u+(x-u)*a,v+(y-v)*a);
+        if(i===6 && a===1){const end=reveal*8-7;g.lineTo(x+(414-x)*end,y+(101-y)*end);}
         g.stroke();
         g.shadowColor='#ffd170';g.shadowBlur=14;
+        g.save();g.translate(x,y);
+        const scale=a*(1+.35*Math.sin(a*Math.PI)+(still?0:.14*Math.sin(t*3+i)));
+        g.scale(scale,scale);g.translate(-x,-y);
         polygon(g,'#fff6cd',[[x,y-12],[x+3,y-3],[x+10,y],[x+3,y+3],[x,y+12],[x-3,y+3],[x-10,y],[x-3,y-3]]);
+        g.restore();
       });
       g.restore();
     }
     function feed() {
       if(chapter()===chapters.length-1){
-        count=progress=0;logs=first();heat=.45;flames=[];sparks=[];
+        count=progress=nightTime=0;logs=first();heat=.45;flames=[];sparks=[];
       } else {
         count++;
         heat=Math.min(1,heat+.09);
