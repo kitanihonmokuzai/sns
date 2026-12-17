@@ -1,92 +1,750 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SNSリンク | 北日本ランバー</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: "Arial", sans-serif;
-      background: #f5f5f5;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 30px 20px;
-    }
-
-    h1 {
-      font-size: 22px;
-      color: #333;
-      margin-bottom: 25px;
-      text-align: center;
-    }
-
-    .icon-container {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      width: 100%;
-      max-width: 400px;
-    }
-
-    .icon-link {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-decoration: none;
-      color: #333;
-    }
-
-    .icon-label {
-      margin-bottom: 8px;
-      font-weight: bold;
-      font-size: 16px;
-      text-align: center;
-    }
-
-    .icon-link img {
-      width: 80%;  /* ここで小さく調整 */
-      max-width: 260px; /* 最大幅も少し絞る */
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .icon-link img:hover {
-      transform: scale(1.03);
-      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
-    }
-
-    footer {
-      margin-top: 40px;
-      font-size: 12px;
-      color: #888;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 本番では index,follow。下のスクリプトが、本番以外のアドレス（ローカル・確認用）では noindex,nofollow に切り替えます。
+     本番のアドレスを増やす・変える時は PRODUCTION_HOSTS を直してください（独自ドメインにした時も同じ）。 -->
+<meta name="robots" content="index,follow">
+<script>
+  var PRODUCTION_HOSTS = ['kitanihonmokuzai.github.io'];
+  if (PRODUCTION_HOSTS.indexOf(location.hostname) < 0) document.querySelector('meta[name=robots]').setAttribute('content', 'noindex,nofollow');
+</script>
+<title>北日本木材の木のしごと｜北海道・旭川の広葉樹薪とレーザー加工の木製品</title>
+<meta name="description" content="北海道旭川の北日本木材。広葉樹の薪（巾着薪・フレコン薪・大割薪）と、無垢材にレーザーで名入れする木製品。注文の送信後、担当者が送料・納期・お支払い方法をご案内します。">
+<link rel="canonical" href="https://kitanihonmokuzai.github.io/sns/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="北日本木材">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="北日本木材の木のしごと｜北海道・旭川の広葉樹薪とレーザー加工の木製品">
+<meta property="og:description" content="北海道・旭川の広葉樹薪と、無垢材の名入れ木製品をお届けします。">
+<meta property="og:url" content="https://kitanihonmokuzai.github.io/sns/">
+<meta property="og:image" content="https://kitanihonmokuzai.github.io/sns/img/hero-bag.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="北日本木材の木のしごと｜北海道・旭川の広葉樹薪とレーザー加工の木製品">
+<meta name="twitter:description" content="北海道・旭川の広葉樹薪と、無垢材の名入れ木製品をお届けします。">
+<meta name="twitter:image" content="https://kitanihonmokuzai.github.io/sns/img/hero-bag.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@700&family=Yuji+Syuku&family=Klee+One:wght@600&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link rel="icon" href="img/mark-tk.png">
+<link rel="stylesheet" href="style.css?v=1bf02149b5">
+<!--ld-->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LocalBusiness",
+ "name": "北日本木材株式会社",
+ "url": "https://kitanihonmokuzai.github.io/sns/",
+ "image": "https://kitanihonmokuzai.github.io/sns/img/hero-bag.jpg",
+ "logo": "https://kitanihonmokuzai.github.io/sns/img/logo-company.png",
+ "telephone": "+81-166-24-1276",
+ "faxNumber": "+81-166-24-1277",
+ "email": "info1276@northjpn.co.jp",
+ "address": {
+  "@type": "PostalAddress",
+  "postalCode": "070-0028",
+  "addressRegion": "北海道",
+  "addressLocality": "旭川市",
+  "streetAddress": "東8条8丁目1番32号",
+  "addressCountry": "JP"
+ },
+ "openingHoursSpecification": [
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday"
+   ],
+   "opens": "08:30",
+   "closes": "17:00"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "北日本木材",
+   "item": "https://kitanihonmokuzai.github.io/sns/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "商品",
+   "item": "https://kitanihonmokuzai.github.io/sns/#shop"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "名入れは何個から注文できますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "1個から承ります。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "注文してから、どのくらいで受け取れますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "名入れの木製品は、内容が固まってから約2週間が目安です。数量や内容によって変わる場合は、あらかじめお伝えします。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "試作はできますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "内容に応じてご相談を承ります。まずはお問い合わせください。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "写真やイラストも刻印できますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "内容によって刻印できない場合があります。まずはご相談ください。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "受け取り方法は？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "木製品と巾着薪は、旭川の本社での引き取りか、宅配便での発送です。宅配便の送料はお客様のご負担となります。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "支払い方法は？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "現金、銀行振込、PayPayなどのキャッシュレス決済、クレジットカードに対応しています。受け取り方法に合わせてご案内します。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "このサイトで支払いまで済ませられますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "いいえ。薪は「数量を選ぶ」、木製品は「名入れを試す」または「刻印を試す」からカートに追加し、注文または見積もりをお申し込みください。送料・納期・お支払い方法は担当者からご案内します。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "薪はよく乾いていますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "含水率は約10%です。火付きが良く、爆ぜにくく、煤が出にくい広葉樹の薪です。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "薪のおかわりとは何ですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "付属の巾着バッグを持って行くと、1回500円（税込）で薪を詰め放題にできるサービスです。木取工場の無人販売テントや、提携キャンプ場で利用できます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "大割薪の配送料はかかりますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "本社での引き取りは配送料なしです。配送は半径30km以内で、荷下ろしを手伝っていただける場合は4,000円、ユニック車で荷下ろしする場合は6,000円（いずれも税込）です。"
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Product",
+ "name": "巾着薪 板状薪入り 5kg",
+ "description": "小割薪・焚付材・板状薪のセット。板はまな板や台にも使えます。",
+ "image": "https://kitanihonmokuzai.github.io/sns/img/set-ita.jpg",
+ "brand": {
+  "@type": "Brand",
+  "name": "北日本木材"
+ },
+ "offers": {
+  "@type": "Offer",
+  "url": "https://kitanihonmokuzai.github.io/sns/#shop",
+  "price": "1800",
+  "priceCurrency": "JPY",
+  "priceSpecification": {
+   "@type": "UnitPriceSpecification",
+   "price": "1800",
+   "priceCurrency": "JPY",
+   "valueAddedTaxIncluded": true
+  },
+  "seller": {
+   "@type": "Organization",
+   "name": "北日本木材株式会社",
+   "url": "https://kitanihonmokuzai.github.io/sns/"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Product",
+ "name": "巾着薪 小割薪のみ 5kg",
+ "description": "火付けから立ち上げまで扱いやすいシンプルな構成。",
+ "image": "https://kitanihonmokuzai.github.io/sns/img/kowari.jpg",
+ "brand": {
+  "@type": "Brand",
+  "name": "北日本木材"
+ },
+ "offers": {
+  "@type": "Offer",
+  "url": "https://kitanihonmokuzai.github.io/sns/#shop",
+  "price": "1800",
+  "priceCurrency": "JPY",
+  "priceSpecification": {
+   "@type": "UnitPriceSpecification",
+   "price": "1800",
+   "priceCurrency": "JPY",
+   "valueAddedTaxIncluded": true
+  },
+  "seller": {
+   "@type": "Organization",
+   "name": "北日本木材株式会社",
+   "url": "https://kitanihonmokuzai.github.io/sns/"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Product",
+ "name": "小割薪と焚付材 8kg",
+ "description": "バッグなし、ステッカー付き。本社だけで販売しています。",
+ "image": "https://kitanihonmokuzai.github.io/sns/img/set-8kg.jpg",
+ "brand": {
+  "@type": "Brand",
+  "name": "北日本木材"
+ },
+ "offers": {
+  "@type": "Offer",
+  "url": "https://kitanihonmokuzai.github.io/sns/#shop",
+  "price": "500",
+  "priceCurrency": "JPY",
+  "priceSpecification": {
+   "@type": "UnitPriceSpecification",
+   "price": "500",
+   "priceCurrency": "JPY",
+   "valueAddedTaxIncluded": true
+  },
+  "seller": {
+   "@type": "Organization",
+   "name": "北日本木材株式会社",
+   "url": "https://kitanihonmokuzai.github.io/sns/"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Product",
+ "name": "フレコン薪 約600kg",
+ "description": "本社から半径30km以内は配送無料。荷下ろしの場所が必要です。",
+ "image": "https://kitanihonmokuzai.github.io/sns/img/frecon.jpg",
+ "brand": {
+  "@type": "Brand",
+  "name": "北日本木材"
+ },
+ "offers": {
+  "@type": "Offer",
+  "url": "https://kitanihonmokuzai.github.io/sns/#shop",
+  "price": "19800",
+  "priceCurrency": "JPY",
+  "priceSpecification": {
+   "@type": "UnitPriceSpecification",
+   "price": "19800",
+   "priceCurrency": "JPY",
+   "valueAddedTaxIncluded": true
+  },
+  "seller": {
+   "@type": "Organization",
+   "name": "北日本木材株式会社",
+   "url": "https://kitanihonmokuzai.github.io/sns/"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Product",
+ "name": "大割薪 1㎥",
+ "description": "火持ち重視の方へ。配送は半径30km以内です。",
+ "image": "https://kitanihonmokuzai.github.io/sns/img/owari.jpg",
+ "brand": {
+  "@type": "Brand",
+  "name": "北日本木材"
+ },
+ "offers": {
+  "@type": "Offer",
+  "url": "https://kitanihonmokuzai.github.io/sns/#shop",
+  "price": "29800",
+  "priceCurrency": "JPY",
+  "priceSpecification": {
+   "@type": "UnitPriceSpecification",
+   "price": "29800",
+   "priceCurrency": "JPY",
+   "valueAddedTaxIncluded": true
+  },
+  "seller": {
+   "@type": "Organization",
+   "name": "北日本木材株式会社",
+   "url": "https://kitanihonmokuzai.github.io/sns/"
+  }
+ }
+}
+</script>
+<!--/ld-->
 </head>
 <body>
-  <h1>北日本木材株式会社</h1>
+<a class="skip" href="#story">本文へ移動</a>
+<div class="sr-only" id="live" role="status" aria-live="polite"></div>
+<header class="hd" id="hd">
+  <a class="brand" href="#top"><img src="img/mark-tk.png" alt=""><span>北日本木材<small>KITANIHON LUMBER</small></span></a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">メニュー</button>
+  <nav id="nav" aria-label="主なメニュー">
+    <a href="#story">木の行き先</a>
+    <a href="#shop">商品</a>
+    <a href="#fire">薪</a>
+    <a href="#places">販売場所</a>
+    <a href="#guide">ご注文・FAQ</a>
+    <a href="#contact">問い合わせ</a>
+    <a href="#company">会社概要</a>
+  </nav>
+  <button class="cart-btn" id="cartBtn" type="button" aria-label="カート（0点）">カート <b id="cartCount">0</b></button>
+</header>
 
-  <div class="icon-container">
-    <a class="icon-link" href="https://www.instagram.com/hfwf_tk" target="_blank">
-      <div class="icon-label">Instagram</div>
-      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram">
-    </a>
-
-    <a class="icon-link" href="https://www.tiktok.com/@kitanihonlumber" target="_blank">
-      <div class="icon-label">TikTok</div>
-      <img src="tik tok.png" alt="TikTok">
-    </a>
-
-    <a class="icon-link" href="https://northjpn.co.jp/" target="_blank">
-      <div class="icon-label">北日本木材HP</div>
-      <img src="名称未設定のデザイン (14).png" alt="ホームページ">
-    </a>
+<main id="top">
+<section class="hero" aria-labelledby="heroTitle">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="hero-copy">
+    <h1 id="heroTitle"><span>北海道の木を、</span><span>最後のひとかけらまで。</span></h1>
+    <p class="sell">旭川から、広葉樹の薪と<br>無垢の木に名前を刻んだ道具をお届けします。</p>
+    <div class="actions">
+      <a class="btn primary" href="#wood-items">薪を選ぶ</a>
+      <a class="btn ghost" href="#laser-items">名入れを試す</a>
+    </div>
+    <div class="hero-local"><a href="#places">販売場所を見る</a>　旭川本社での受け取り・配送相談可</div>
   </div>
+  <figure class="slice-wrap" id="sliceWrap">
+    <canvas id="slice" role="img" aria-label="丸太の切り口に、レーザーが北海道の形を焼き付けていく様子">丸太の切り口に、レーザーで北海道の形を焼き付けたイメージです。</canvas>
+    <figcaption>
+      <span class="cap">丸太の切り口に、レーザーが北海道の形を焼き付けます。</span>
+      <button type="button" id="reburn">もう一度焼き付ける</button>
+      <button type="button" class="still-btn" data-still>動きを止める</button>
+    </figcaption>
+  </figure>
+</section>
 
-  <footer>
-    © 2025 北日本木材株式会社
-  </footer>
+<section class="story" id="story" aria-labelledby="storyTitle">
+  <div class="story-stick">
+    <canvas id="rings" role="img" tabindex="0" aria-describedby="storyDesc" aria-label="一本の丸太が、板になり、乾燥材として積まれ、端材が薪の焚き火とレーザー加工の木製品に分かれていく立体アニメーション。左右にドラッグ、または矢印キーで回せます。">丸太が板になり、端材が薪とレーザー加工の木製品になる立体アニメーションです。</canvas>
+    <p class="drag-hint" id="storyDesc">左右にドラッグすると回せます</p>
+    <div class="story-ctl" role="group" aria-label="アニメーションの操作">
+      <button type="button" id="storyLeft" aria-label="左に回す">◀ 左に回す</button>
+      <button type="button" id="storyRight" aria-label="右に回す">右に回す ▶</button>
+      <button type="button" id="storyPlay">最初から再生</button>
+    </div>
+  </div>
+  <div class="story-steps">
+    <h2 id="storyTitle">一本の木の行き先</h2>
+    <article data-step="1"><h3>北海道の広葉樹が届く</h3><p>固くて目の詰まった北海道の広葉樹の丸太。年輪は一本ごとに違います。</p></article>
+    <article data-step="2"><h3>板に挽く</h3><p>丸太に刃を通し、厚みをそろえた板に挽いていきます。</p></article>
+    <article data-step="3"><h3>乾かして、家具の材料に</h3><p>板の間に桟木をはさんで積み、含水率約10%まで乾燥。旭川の家具づくりを支える材料になります。</p></article>
+    <article data-step="4"><h3>端材が生まれる</h3><p>板をそろえる時に出る端材。家具には使えなくても、木としての質は一級品です。</p></article>
+    <article data-step="5"><h3>端材が薪になる</h3><p>端材を割って、焚き付けと薪に。組み方をそろえて、よく燃える形にします。</p></article>
+    <article data-step="6"><h3>無垢の板に刻印する</h3><p>厚みのある一枚板は、レーザーで北海道の形やマークを刻んで、コースターなどの道具に。</p></article>
+    <article data-step="7"><h3>最後まで使いきる</h3><p>薪は暖と火に、板は道具に。木を知る会社の手で、一本の木を余さず届けます。</p></article>
+  </div>
+</section>
+
+<section class="shop" id="shop" aria-labelledby="shopTitle">
+  <div class="shop-head">
+    <h2 id="shopTitle">商品</h2>
+    <p class="note">薪は数量と受け取り方法を選んで注文できます。名入れは仕上がりを試してから見積もりを依頼できます。</p>
+    <p class="note">送信時に決済はありません。送料・納期・お支払い方法は担当者がご案内します。</p>
+    <div class="tabs" role="group" aria-label="商品の種類">
+      <button type="button" aria-pressed="true" data-f="all">すべて</button>
+      <button type="button" aria-pressed="false" data-f="wood">薪</button>
+      <button type="button" aria-pressed="false" data-f="laser">名入れ木製品</button>
+    </div>
+  </div>
+  <div id="grid">
+    <section class="group" data-group="wood" id="wood-items" aria-labelledby="woodTitle"><h3 class="group-title" id="woodTitle">薪</h3>
+      <div class="wood-choice" role="group" aria-label="薪を用途・受け取り方法で絞り込む">
+        <button type="button" data-use="all" aria-pressed="true">すべての薪</button>
+        <button type="button" data-use="camp" aria-pressed="false">キャンプ・焚き火</button>
+        <button type="button" data-use="start" aria-pressed="false">焚き付け</button>
+        <button type="button" data-use="bulk" aria-pressed="false">薪ストーブ・大量購入</button>
+        <button type="button" data-use="ship" aria-pressed="false">配送対応</button>
+        <button type="button" data-use="local" aria-pressed="false">本社限定</button>
+      </div>
+      <p class="wood-count" id="woodCount" role="status"></p><div class="grid"></div></section>
+    <section class="group" data-group="laser" id="laser-items" aria-labelledby="laserGroupTitle"><h3 class="group-title" id="laserGroupTitle">名入れ木製品</h3><p class="laser-intro">レーザーで文字やロゴを刻印します。1個からお見積もりします。掲載画像はAIで生成した使用例です。</p><div class="grid"></div></section>
+  </div>
+  <p class="note shop-foot">2点以上のご注文、大量注文、配送地域外への配送は別途お見積りとなる場合があります。<a href="tokushoho.html">特定商取引法に基づく表記</a></p>
+</section>
+
+<section class="fire" id="fire" aria-labelledby="fireTitle">
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="fire-in">
+    <h2 class="sr-only" id="fireTitle">広葉樹の薪</h2>
+    <div class="fire-num"><strong id="moist" data-to="10">10</strong><span>%</span><p>含水率 約10%。家具材の基準で乾かした薪だから、火付きが良く、爆ぜにくく、煤が出にくい。</p></div>
+    <div class="campfire" id="forest-night">
+      <h3>北の森の夜</h3>
+      <p class="fire-lead">薪をくべながら、森の変化を見つけよう。</p>
+      <canvas id="campfire" width="900" height="520" role="img" aria-label="夕暮れの森と山小屋の前で燃える焚き火">薪をくべるたびに夜の森の景色が変わります。</canvas>
+      <div class="campfire-ctl">
+        <div class="fire-progress"><span id="fireCount" role="status">くべた薪：0本</span></div>
+        <p id="fed" role="status" aria-atomic="true">日が暮れて、山小屋の前に小さな火がともりました。</p>
+        <button class="btn primary" type="button" id="feed" aria-controls="campfire fireCount fed">薪をくべる</button>
+      </div>
+    </div>
+    <div class="fire-photos">
+      <img src="img/hero-bag.jpg" alt="薪と巾着バッグ、焚き火台" width="1200" height="900" loading="lazy" decoding="async">
+      <img src="img/frecon.jpg" alt="フレコンに詰まった広葉樹の薪" width="900" height="1200" loading="lazy" decoding="async">
+    </div>
+    <div class="refill">
+      <img src="img/okawari.jpg" alt="巾着バッグに山盛りに詰めた薪" width="900" height="1200" loading="lazy" decoding="async">
+      <div>
+        <h3>バッグを持って、薪をおかわり</h3>
+        <p>付属の巾着バッグを持って行くと、1回500円（税込）で薪の詰め放題。木取工場の無人販売テントは、曜日や時間を問わず使えます。提携キャンプ場でもおかわりできます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="places" id="places" aria-labelledby="placesTitle">
+  <h2 id="placesTitle">手に取れる場所</h2>
+  <p class="note">在庫・営業状況は各店舗へご確認ください。</p>
+  <ul class="stores">
+    <li>
+      <h3>北日本木材 本社</h3>
+      <dl>
+        <dt>住所</dt><dd>〒070-0028 北海道旭川市東8条8丁目1番32号</dd>
+        <dt>電話</dt><dd><a href="tel:0166241276">0166-24-1276</a></dd>
+        <dt>取扱商品</dt><dd>全商品（小割薪と焚付材 8kg は本社限定）</dd>
+        <dt>利用時間</dt><dd>8:30〜17:00（土・日・祝日、お盆、年末年始は休み）</dd>
+        <dt>在庫確認</dt><dd>ご来訪前にお電話ください</dd>
+      </dl>
+      <p class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8C%97%E6%97%A5%E6%9C%AC%E6%9C%A8%E6%9D%90%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE+%E6%97%AD%E5%B7%9D%E5%B8%82%E6%9D%B18%E6%9D%A18%E4%B8%81%E7%9B%AE" target="_blank" rel="noopener">地図を見る（外部サイト）</a></p>
+    </li>
+    <li>
+      <h3>木取工場 無人販売テント</h3>
+      <dl>
+        <dt>住所</dt><dd>旭川市新富3条1丁目9</dd>
+        <dt>電話</dt><dd>無人販売のため窓口はありません（お問い合わせは本社 <a href="tel:0166241276">0166-24-1276</a>）</dd>
+        <dt>取扱商品</dt><dd>薪の詰め放題おかわり（500円）</dd>
+        <dt>利用時間</dt><dd>いつでも利用できます</dd>
+        <dt>在庫確認</dt><dd>在庫・営業状況は本社へご確認ください</dd>
+      </dl>
+      <p class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8C%97%E6%97%A5%E6%9C%AC%E6%9C%A8%E6%9D%90%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%20%E6%9C%A8%E5%8F%96%E5%B7%A5%E5%A0%B4%20%E5%8C%97%E6%B5%B7%E9%81%93%E6%97%AD%E5%B7%9D%E5%B8%82%E6%96%B0%E5%AF%8C3%E6%9D%A11%E4%B8%81%E7%9B%AE9" target="_blank" rel="noopener">地図を見る（外部サイト）</a></p>
+    </li>
+    <li>
+      <h3>Transit東川</h3>
+      <dl>
+        <dt>住所</dt><dd>上川郡東川町南町2-2-1</dd>
+        <dt>電話</dt><dd><a href="tel:0166857559">0166-85-7559</a></dd>
+        <dt>取扱商品</dt><dd>巾着薪</dd>
+        <dt>利用時間</dt><dd>営業時間は店舗へご確認ください</dd>
+        <dt>在庫確認</dt><dd>在庫・営業状況は店舗へご確認ください</dd>
+      </dl>
+      <p class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Transit%E6%9D%B1%E5%B7%9D%20%E5%8C%97%E6%B5%B7%E9%81%93%E4%B8%8A%E5%B7%9D%E9%83%A1%E6%9D%B1%E5%B7%9D%E7%94%BA%E5%8D%97%E7%94%BA2-2-1" target="_blank" rel="noopener">地図を見る（外部サイト）</a></p>
+    </li>
+    <li>
+      <h3>outdoor base WAKI</h3>
+      <dl>
+        <dt>住所</dt><dd>旭川市永山町14丁目95</dd>
+        <dt>電話</dt><dd><a href="tel:08095304871">080-9530-4871</a></dd>
+        <dt>取扱商品</dt><dd>巾着薪・おかわり（500円）</dd>
+        <dt>利用時間</dt><dd>営業時間は店舗へご確認ください</dd>
+        <dt>在庫確認</dt><dd>在庫・営業状況は店舗へご確認ください</dd>
+      </dl>
+      <p class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=outdoor%20base%20WAKI%20%E5%8C%97%E6%B5%B7%E9%81%93%E6%97%AD%E5%B7%9D%E5%B8%82%E6%B0%B8%E5%B1%B1%E7%94%BA14%E4%B8%81%E7%9B%AE95" target="_blank" rel="noopener">地図を見る（外部サイト）</a></p>
+    </li>
+    <li>
+      <h3>THE FIRST BASE</h3>
+      <dl>
+        <dt>住所</dt><dd>旭川市神居町共栄151</dd>
+        <dt>電話</dt><dd>キャンプ場のサイトでご確認ください</dd>
+        <dt>取扱商品</dt><dd>巾着薪・おかわり（500円）</dd>
+        <dt>利用時間</dt><dd>営業時間は施設へご確認ください</dd>
+        <dt>在庫確認</dt><dd>在庫・営業状況は施設へご確認ください</dd>
+      </dl>
+      <p class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=THE%20FIRST%20BASE%20%E5%8C%97%E6%B5%B7%E9%81%93%E6%97%AD%E5%B7%9D%E5%B8%82%E7%A5%9E%E5%B1%85%E7%94%BA%E5%85%B1%E6%A0%84151" target="_blank" rel="noopener">地図を見る（外部サイト）</a> <a href="https://the-first-base.com/" target="_blank" rel="noopener">キャンプ場のサイト（外部サイト）</a></p>
+    </li>
+  </ul>
+</section>
+
+<section class="guide" id="guide" aria-labelledby="guideTitle">
+  <h2 id="guideTitle">ご注文の流れ</h2>
+  <div class="tabs flow-tabs" role="group" aria-label="流れを表示する商品">
+    <button type="button" aria-pressed="true" data-flow="meire">名入れの木製品</button>
+    <button type="button" aria-pressed="false" data-flow="bulk">薪</button>
+  </div>
+  <ol class="flow" data-panel="meire">
+    <li><h3>試して、見積もりを依頼</h3><p>「名入れを試す」または「刻印を試す」で仕上がりを確かめ、カートから見積もりを依頼します。電話でも承ります。</p></li>
+    <li><h3>お見積りを返信</h3><p>内容を確認して、金額をご返信します。形、書体などもここで詰めます。</p></li>
+    <li><h3>製作する</h3><p>1個から作ります。試作をご希望の場合はご相談ください。</p></li>
+    <li><h3>受け取る</h3><p>内容が固まってから約2週間が目安です。本社で引き取るか、宅配便でお送りします。</p></li>
+  </ol>
+  <ol class="flow" data-panel="bulk" hidden>
+    <li><h3>カートに追加</h3><p>商品の「数量を選ぶ」で、数量と受け取り方法を選びます。</p></li>
+    <li><h3>注文を申し込む</h3><p>カートから、お名前や配送先を入力して送ります。この時点では決済されません。</p></li>
+    <li><h3>担当者から連絡</h3><p>送料・納期・お支払い方法を、メールまたはお電話でご案内します。2〜3営業日たっても連絡がない場合は、お電話ください。</p></li>
+    <li><h3>受け取る</h3><p>フレコン薪は本社から半径30km以内の配送が無料で、手下ろしでのお渡しです。大割薪は本社で引き取るか、30km圏内へ配送します。</p></li>
+  </ol>
+
+  <h2 class="faq-title" id="faqTitle">よくある質問</h2>
+  <div class="faq" id="faq">
+    <details><summary>名入れは何個から注文できますか？</summary><p>1個から承ります。</p></details>
+    <details><summary>注文してから、どのくらいで受け取れますか？</summary><p>名入れの木製品は、内容が固まってから約2週間が目安です。数量や内容によって変わる場合は、あらかじめお伝えします。</p></details>
+    <details><summary>試作はできますか？</summary><p>内容に応じてご相談を承ります。まずはお問い合わせください。</p></details>
+    <details><summary>写真やイラストも刻印できますか？</summary><p>内容によって刻印できない場合があります。まずはご相談ください。</p></details>
+    <details><summary>受け取り方法は？</summary><p>木製品と巾着薪は、旭川の本社での引き取りか、宅配便での発送です。宅配便の送料はお客様のご負担となります。</p></details>
+    <details><summary>支払い方法は？</summary><p>現金、銀行振込、PayPayなどのキャッシュレス決済、クレジットカードに対応しています。受け取り方法に合わせてご案内します。</p></details>
+    <details><summary>このサイトで支払いまで済ませられますか？</summary><p>いいえ。薪は「数量を選ぶ」、木製品は「名入れを試す」または「刻印を試す」からカートに追加し、注文または見積もりをお申し込みください。送料・納期・お支払い方法は担当者からご案内します。</p></details>
+    <details><summary>薪はよく乾いていますか？</summary><p>含水率は約10%です。火付きが良く、爆ぜにくく、煤が出にくい広葉樹の薪です。</p></details>
+    <details><summary>薪のおかわりとは何ですか？</summary><p>付属の巾着バッグを持って行くと、1回500円（税込）で薪を詰め放題にできるサービスです。木取工場の無人販売テントや、提携キャンプ場で利用できます。</p></details>
+    <details><summary>大割薪の配送料はかかりますか？</summary><p>本社での引き取りは配送料なしです。配送は半径30km以内で、荷下ろしを手伝っていただける場合は4,000円、ユニック車で荷下ろしする場合は6,000円（いずれも税込）です。</p></details>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contactTitle">
+  <form id="contactForm" novalidate tabindex="-1" aria-labelledby="contactTitle">
+    <h2 id="contactTitle">お問い合わせ</h2>
+    <p>商品やお取り扱いのご相談を承ります。ご注文・お見積もりは<a href="#shop">商品一覧</a>からお申し込みください。</p>
+    <p class="note">お電話・メールでのご相談は<a href="#company">会社概要の連絡先</a>をご覧ください。</p>
+    <p class="note">ご入力いただいた内容は、ご返信にのみ使います。<em class="req">必須</em>の欄は必ずご記入ください。</p>
+    <div class="hp" aria-hidden="true"><label>この欄は空のままにしてください<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <label class="field"><span class="lbl">お名前<em class="req">必須</em></span><input name="name" required autocomplete="name" maxlength="80"><small class="eg">例：山田 太郎</small><span class="err" role="alert"></span></label>
+    <label class="field"><span class="lbl">会社名・店舗名<em class="opt">任意</em></span><input name="company" autocomplete="organization" maxlength="100"><small class="eg">例：○○キャンプ場</small><span class="err" role="alert"></span></label>
+    <label class="field"><span class="lbl">メールアドレス<em class="req">必須</em></span><input name="email" type="email" required autocomplete="email" inputmode="email" maxlength="120"><small class="eg">例：info@example.jp</small><span class="err" role="alert"></span></label>
+    <label class="field"><span class="lbl">電話番号<em class="opt">任意</em></span><input name="tel" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9０-９ー+\(\) \-]{9,20}" data-pattern="電話番号は数字とハイフンで入力してください。例：0166-24-1276" maxlength="30"><small class="eg">例：0166-24-1276</small><span class="err" role="alert"></span></label>
+    <label class="field contact-wide"><span class="lbl">ご用件<em class="req">必須</em></span><select name="type"><option>商品について</option><option>販売先について</option><option>法人・店舗のご利用</option><option>その他</option></select><span class="err" role="alert"></span></label>
+    <label class="field contact-wide"><span class="lbl">内容<em class="req">必須</em></span><textarea name="message" rows="5" required maxlength="3000"></textarea><small class="eg">ご質問やご希望をご記入ください。</small><span class="err" role="alert"></span></label>
+    <button class="btn primary" type="submit">内容を確認する</button>
+    <button class="btn primary send" type="button" hidden>この内容で送信する</button>
+    <p class="result" role="status"></p>
+  </form>
+</section>
+
+<section class="company" id="company" aria-labelledby="companyTitle">
+  <h2 id="companyTitle">会社概要</h2>
+  <dl>
+    <div><dt>会社名</dt><dd>北日本木材株式会社</dd></div>
+    <div><dt>所在地</dt><dd>〒070-0028 北海道旭川市東8条8丁目1番32号</dd></div>
+    <div><dt>電話</dt><dd><a href="tel:0166241276">0166-24-1276</a></dd></div>
+    <div><dt>FAX</dt><dd>0166-24-1277</dd></div>
+    <div><dt>メール</dt><dd><a href="mailto:info1276@northjpn.co.jp">info1276@northjpn.co.jp</a></dd></div>
+    <div><dt>営業時間</dt><dd>8:30〜17:00</dd></div>
+    <div><dt>休業日</dt><dd>土・日・祝日、お盆、年末年始</dd></div>
+    <div><dt>SNS</dt><dd class="company-social"><a href="https://www.instagram.com/hfwf_tk" target="_blank" rel="noopener">薪のInstagram ↗</a> <a href="https://www.instagram.com/kitanihonlumber" target="_blank" rel="noopener">北日本木材のInstagram ↗</a></dd></div>
+    <div><dt>公式サイト</dt><dd><a href="https://northjpn.co.jp/" target="_blank" rel="noopener">northjpn.co.jp（外部サイト）</a></dd></div>
+    <div><dt>特定商取引法</dt><dd><a href="tokushoho.html">特定商取引法に基づく表記</a></dd></div>
+    <div><dt>ご相談</dt><dd><a href="#contactForm">お問い合わせフォームへ ↑</a></dd></div>
+  </dl>
+</section>
+</main>
+
+<footer>
+  <img src="img/logo-company.png" alt="北日本木材株式会社">
+  <p>北日本木材株式会社<br>〒070-0028 北海道旭川市東8条8丁目1番32号</p>
+  <p>電話 <a href="tel:0166241276">0166-24-1276</a>／FAX 0166-24-1277<br><a href="mailto:info1276@northjpn.co.jp">info1276@northjpn.co.jp</a></p>
+  <p>営業時間 8:30〜17:00（土・日・祝日、お盆、年末年始は休業）</p>
+  <p><a href="https://northjpn.co.jp/" target="_blank" rel="noopener">会社の公式サイト（外部サイト）</a>　<a href="tokushoho.html">特定商取引法に基づく表記</a></p>
+  <p><button type="button" class="still-btn" data-still>動きを止める</button></p>
+</footer>
+
+<dialog id="laser" aria-labelledby="laserTitle">
+<div class="engrave" id="engrave">
+  <div class="laser-top"><h2 class="order-title" id="laserTitle" data-dlg-title></h2><button type="button" data-close>閉じる</button></div>
+  <p class="lead">文字を入れて仕上がりを確かめ、数量を選んで見積もりを依頼できます。文字は板の上を指やマウスで動かせます。</p>
+  <div class="engrave-bench">
+    <div class="bench-view">
+      <canvas id="bench" width="720" height="720" tabindex="0" aria-label="刻印のイメージ。選んだ文字はドラッグか矢印キーで動かせます"></canvas>
+      <p class="warn" id="warn" role="status"></p>
+      <p class="size-note">寸法は目安です。実際の大きさはご相談のうえ決めます。</p>
+    </div>
+    <form class="bench-ctl" id="benchForm">
+      <fieldset><legend>形</legend><div id="shapes" class="chips"></div>
+        <p class="hint" id="shapeHint" hidden>ご希望の形もご相談ください。表示している形は一例です。</p>
+      </fieldset>
+      <label id="wishRow" hidden>ご希望の形<input id="eWish" maxlength="60" placeholder="例：お店の看板犬の形、ロゴの輪郭" autocomplete="off"></label>
+      <label class="check" id="motifRow" hidden><input id="motif" type="checkbox"><span id="motifLabel"></span></label>
+      <fieldset><legend>樹種</legend><div class="chips">
+        <label><input type="radio" name="wood" value="nara" checked><span>ナラ</span></label>
+        <label><input type="radio" name="wood" value="tamo"><span>タモ</span></label>
+        <label><input type="radio" name="wood" value="kaba"><span>シラカバ</span></label>
+        <label><input type="radio" name="wood" value="cherry"><span>チェリー</span></label>
+        <label><input type="radio" name="wood" value="walnut"><span>ウォールナット</span></label>
+      </div></fieldset>
+      <fieldset><legend>文字（選んでから下で調整）</legend>
+        <div class="chips" id="texts"></div>
+        <button type="button" class="mini" id="addText">文字を追加</button>
+        <button type="button" class="mini" id="delText">この文字を消す</button>
+      </fieldset>
+      <label><span id="eTextLabel">刻む文字</span><input id="eText" maxlength="30" autocomplete="off"></label>
+      <label id="fontRow">書体<select id="eFont"></select></label>
+      <label><span id="sizeLabel">大きさ</span><input id="eSize" type="range" min="16" max="160" step="2"></label>
+      <label class="check" id="vertRow"><input id="eVert" type="checkbox">縦書きにする</label>
+      <p class="hint">写真やイラストは、内容によって刻印できない場合があります。ご希望の方は、まずご相談ください。</p>
+      <label class="check"><input id="eArt" type="checkbox">ロゴ・写真・イラストの刻印も相談したい</label>
+      <div class="actions">
+        <button class="btn line" type="submit">焼き付けを再生</button>
+        <button class="btn line" type="button" id="saveImg">画像を保存</button>
+      </div>
+    </form>
+  </div>
+  <form id="laserForm" class="order-form" novalidate>
+      <h3>見積もりの条件</h3>
+      <p class="notice"><b>名入れは見積もりのご依頼です。</b>金額は担当者が返信します。この時点で決済はありません。</p>
+      <div class="field qtyfield">
+        <label for="laserN"><span class="lbl">数量<em class="req">必須</em></span></label>
+        <div class="qty"><button type="button" data-qty="-1" aria-label="数量を1つ減らす">−</button><input id="laserN" name="qty" type="number" min="1" max="9999" step="1" value="1" inputmode="numeric" required><button type="button" data-qty="1" aria-label="数量を1つ増やす">＋</button></div>
+        <small class="eg">2点以上のご注文、大量注文、配送地域外への配送は別途お見積りとなる場合があります。</small>
+        <span class="qty-msg" role="status"></span><span class="err" role="alert"></span>
+      </div>
+      <label class="field"><span class="lbl">受け取り方法<em class="req">必須</em></span><select name="delivery"><option>本社で引き取り</option><option>宅配便（送料はお客様負担）</option></select><span class="err" role="alert"></span></label>
+      <label class="field"><span class="lbl">ご要望<em class="opt">任意</em></span><textarea name="note" rows="4" maxlength="500"></textarea><small class="eg">例：用途、ご予算、試作の希望など</small><span class="err" role="alert"></span></label>
+      <p class="note">金額は内容を確認してご返信します。制作期間は、内容が固まってから約2週間が目安です。プレビューの画像は送られず、内容は文章で届きます。</p>
+      <div class="dlg-foot"><button class="btn primary" type="submit" value="add">カートに追加</button><button class="btn line" type="submit" value="go">追加して見積もりへ</button></div>
+  </form>
+</div>
+</dialog>
+
+<dialog id="cart" aria-labelledby="cartTitle">
+  <div class="cart-head"><h2 id="cartTitle" data-dlg-title>カート</h2><button type="button" data-close>閉じる</button></div>
+  <div id="cartItems">
+    <p class="notice"><b>これは「注文の申し込み」です。</b>注文内容を送信した後に、担当者が送料・納期・お支払い方法をご案内します。注文時点では決済されません。</p>
+    <ul id="cartList"></ul>
+    <dl class="sum">
+      <div><dt>商品小計</dt><dd id="cartTotal">お見積り</dd></div>
+      <div><dt>送料</dt><dd id="cartShip">注文確認後にご案内</dd></div>
+      <div><dt>お支払い合計</dt><dd>担当者確定後にご案内</dd></div>
+    </dl>
+    <p class="note" id="cartQuote" hidden>名入れの木製品は小計に含まれません。内容を確認して金額をご返信します。</p>
+    <p class="note">2点以上のご注文、大量注文、配送地域外への配送は別途お見積りとなる場合があります。</p>
+    <button class="btn primary" type="button" id="checkout">注文に進む</button>
+  </div>
+  <form id="cartForm" class="order-form" hidden novalidate>
+      <h3 id="formTitle">ご注文者の情報</h3>
+      <button type="button" class="mini" id="backCart">カートの内容に戻る</button>
+      <p class="summary" id="cartFormSummary"></p>
+      <p class="note"><em class="req">必須</em>の欄は必ずご記入ください。注文・見積もりの受付専用です。ご質問だけの場合は、ページ下の問い合わせフォームをお使いください。</p>
+    <div class="hp" aria-hidden="true"><label>この欄は空のままにしてください<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="field"><span class="lbl">お名前<em class="req">必須</em></span><input name="name" required autocomplete="name" maxlength="80"><small class="eg">例：山田 太郎</small><span class="err" role="alert"></span></label>
+      <label class="field"><span class="lbl">法人名・店舗名<em class="opt">任意</em></span><input name="company" autocomplete="organization" maxlength="100"><small class="eg">例：○○キャンプ場</small><span class="err" role="alert"></span></label>
+      <label class="field"><span class="lbl">メールアドレス<em class="req">必須</em></span><input name="email" type="email" required autocomplete="email" inputmode="email" maxlength="120"><small class="eg">例：info@example.jp</small><span class="err" role="alert"></span></label>
+      <label class="field"><span class="lbl">電話番号<em class="req">必須</em></span><input name="tel" type="tel" required autocomplete="tel" inputmode="tel" pattern="[0-9０-９ー+\(\) \-]{9,20}" data-pattern="電話番号は数字とハイフンで入力してください。例：0166-24-1276" maxlength="30"><small class="eg">例：0166-24-1276</small><span class="err" role="alert"></span></label>
+      <label class="field"><span class="lbl">区分<em class="req">必須</em></span><select name="kind"><option>個人</option><option>法人・店舗・施設</option></select><span class="err" role="alert"></span></label>
+      <div class="field"><span class="lbl">受け取り方法<em class="opt">カートで選択済み</em></span><p class="methods" id="methods"></p></div>
+      <label class="field ship-only" hidden><span class="lbl">郵便番号<em class="req">必須（配送の場合）</em></span><input name="zip" autocomplete="postal-code" inputmode="numeric" pattern="[0-9０-９]{3}-?[0-9０-９]{4}" data-pattern="郵便番号は7桁の数字で入力してください。例：070-0028" data-missing="配送先の郵便番号を入力してください。" maxlength="8"><small class="eg">例：070-0028</small><span class="err" role="alert"></span></label>
+      <label class="field ship-only" hidden><span class="lbl">配送先の住所<em class="req">必須（配送の場合）</em></span><input name="address" autocomplete="street-address" data-missing="配送先の住所を入力してください。" maxlength="200"><small class="eg">例：北海道旭川市東8条8丁目1番32号</small><span class="err" role="alert"></span></label>
+      <label class="field"><span class="lbl">希望納期<em class="opt">任意</em></span><input name="date" type="date"><small class="eg">ご希望の日があれば選んでください。確定は担当者がご案内します。</small><span class="err" role="alert"></span></label>
+      <label class="field"><span class="lbl">ご希望の支払い方法<em class="opt">任意</em></span><select name="pay"><option>現金</option><option>銀行振込</option><option>PayPayなど</option><option>クレジットカード</option></select><small class="eg">希望として伺います。方法は担当者がご案内します（クレジットカードはSquareの決済リンクか請求書）。</small><span class="err" role="alert"></span></label>
+      <label class="field"><span class="lbl">領収書<em class="req">必須</em></span><select name="receipt"><option>不要</option><option>必要</option></select><span class="err" role="alert"></span></label>
+      <label class="field" id="receiptNameRow" hidden><span class="lbl">領収書の宛名<em class="opt">任意</em></span><input name="receiptName" maxlength="100"><small class="eg">例：○○キャンプ場　御中</small><span class="err" role="alert"></span></label>
+      <label class="field"><span class="lbl">請求書<em class="req">必須</em></span><select name="invoice"><option>不要</option><option>必要</option></select><span class="err" role="alert"></span></label>
+      <label class="field"><span class="lbl">備考<em class="opt">任意</em></span><textarea name="note" rows="3" maxlength="500"></textarea><small class="eg">例：搬入経路や時間帯のご希望など</small><span class="err" role="alert"></span></label>
+      <p class="notice"><b>これは「注文の申し込み」です。</b>お支払いはこの画面では行いません。送信後に担当者が送料・納期・お支払い方法をご案内します。<br>お申し込みの前に<a href="tokushoho.html" target="_blank" rel="noopener">特定商取引法に基づく表記（新しいタブで開きます）</a>をご確認ください。</p>
+      <div class="dlg-foot"><button class="btn primary" type="submit">内容を確認する</button></div>
+  </form>
+  <section id="cartConfirm" class="order-form" hidden>
+    <h3 id="confirmTitle">ご注文内容の確認</h3>
+    <p class="notice"><b>まだ注文は送信されていません。</b>内容をご確認のうえ「この内容で注文を申し込む」を押してください。注文時点では決済されません。送料・納期・お支払い方法は、担当者が確認してからご案内します。</p>
+    <table class="lines"><caption>ご注文の商品</caption><thead><tr><th scope="col">商品名</th><th scope="col">数量</th><th scope="col">小計</th></tr></thead><tbody id="confirmLines"></tbody></table>
+    <dl class="confirm" id="confirmList"></dl>
+    <div class="dlg-foot">
+      <button class="btn line" type="button" id="backToForm">入力に戻る</button>
+      <button class="btn primary" type="button" id="sendOrder">この内容で注文を申し込む</button>
+    </div>
+    <p class="result" id="orderResult" role="alert"></p>
+  </section>
+  <section id="cartComplete" class="order-form" hidden>
+    <h3 id="doneTitle">ご注文を受け付けました</h3>
+    <p class="done-text">ご注文内容を受け付けました。担当者が内容を確認し、送料・納期・お支払い方法をメールまたはお電話でご案内します。</p>
+    <p class="receipt" id="receiptNo" hidden></p>
+    <p class="receipt" id="receivedAt"></p>
+    <dl class="confirm">
+      <dt>ご連絡の目安</dt><dd>2〜3営業日（土・日・祝日、お盆、年末年始を除く）。連絡がない場合はお電話ください。</dd>
+      <dt>電話</dt><dd><a href="tel:0166241276">0166-24-1276</a>（8:30〜17:00）</dd>
+      <dt>メール</dt><dd><a href="mailto:info1276@northjpn.co.jp">info1276@northjpn.co.jp</a></dd>
+    </dl>
+    <div class="dlg-foot">
+      <button class="btn line" type="button" id="goShop">商品一覧へ戻る</button>
+      <button class="btn primary" type="button" id="goTop">トップへ戻る</button>
+    </div>
+  </section>
+</dialog>
+
+<dialog id="detail" aria-labelledby="detailName">
+  <div class="cart-head"><h2 class="order-title" id="detailName" data-dlg-title></h2><button type="button" data-close>閉じる</button></div>
+  <div class="detail-pic" id="detailPic"></div>
+  <p class="note" id="detailSample" hidden>AIで生成した使用イメージです。木目や刻印の仕上がりは実物と異なります。</p>
+  <p class="total" id="detailPrice"></p>
+  <p id="detailDesc"></p>
+  <dl id="detailList"></dl>
+  <p class="notice" id="detailNotice"><b>これは「注文の申し込み」です。</b>送信後に担当者が送料・納期・お支払い方法をご案内します。注文時点では決済されません。</p>
+  <p class="next" id="detailOffline" hidden></p>
+  <button class="btn primary" type="button" id="detailBuy">注文に進む</button>
+</dialog>
+
+<dialog id="pick" aria-labelledby="pickName">
+  <form id="pickForm" class="order-form" novalidate>
+    <div class="cart-head"><h2 class="order-title" id="pickName" data-dlg-title></h2><button type="button" data-close>閉じる</button></div>
+    <p class="total"><b id="pickPrice"></b>（税込）</p>
+    <ul class="cond" id="pickTags"></ul>
+    <div class="field qtyfield">
+      <label for="pickN"><span class="lbl">数量<em class="req">必須</em></span></label>
+      <div class="qty"><button type="button" data-qty="-1" aria-label="数量を1つ減らす">−</button><input id="pickN" name="n" type="number" min="1" max="99" step="1" value="1" inputmode="numeric" required><button type="button" data-qty="1" aria-label="数量を1つ増やす">＋</button></div>
+      <small class="eg">2点以上のご注文、大量注文、配送地域外への配送は別途お見積りとなる場合があります。</small>
+      <span class="qty-msg" role="status"></span><span class="err" role="alert"></span>
+    </div>
+    <label class="field"><span class="lbl">受け取り方法<em class="req">必須</em></span><select name="delivery"></select><span class="err" role="alert"></span></label>
+    <label class="field" id="spaceRow" hidden><span class="lbl">荷下ろし・設置の場所<em class="req">必須</em></span><select name="space"><option>十分なスペースあり</option><option>相談したい</option></select><span class="err" role="alert"></span></label>
+    <p class="note" id="pickNote"></p>
+    <p class="notice"><b>これは「注文の申し込み」です。</b>送信後に担当者が送料・納期・お支払い方法をご案内します。注文時点では決済されません。</p>
+    <div class="dlg-foot"><button class="btn primary" type="submit" value="add">カートに追加</button><button class="btn line" type="submit" value="go">追加して注文に進む</button></div>
+  </form>
+</dialog>
+
+<script src="motion.js"></script>
+<script src="vendor/qr.js"></script>
+<script src="art.js"></script>
+<script src="engrave.js"></script>
+<script src="story3d.js"></script>
+<script src="app.js"></script>
+<script src="fx.js"></script>
+<script src="play.js?v=768221157a"></script>
 </body>
 </html>

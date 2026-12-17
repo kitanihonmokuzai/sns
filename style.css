@@ -1,0 +1,691 @@
+:root{
+  --snow:#eef1ef; --forest:#13221d; --nara:#c08a52; --burn:#33190c; --ember:#e5561f; --shade:#7d97a6;
+  --mincho:"Shippori Mincho B1","Yu Mincho",serif;
+  --gothic:"Zen Kaku Gothic New","Yu Gothic",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;overflow-x:clip}
+main{overflow-x:clip}
+body{background:var(--snow);color:var(--forest);font:400 16px/1.9 var(--gothic);overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ember);outline-offset:3px}
+h1,h2,h3{font-family:var(--mincho);line-height:1.4;font-feature-settings:"palt"}
+h2{font-size:clamp(28px,4vw,44px);font-weight:800}
+h3{font-size:21px;font-weight:600}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+
+.hd{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:28px;padding:12px clamp(16px,4vw,48px);color:var(--snow);transition:background .3s}
+.hd.solid{background:var(--forest)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 18px/1.2 var(--mincho);margin-right:auto}
+.brand img{width:40px}
+.brand small{display:block;font:500 10px var(--gothic);opacity:.7}
+.hd nav{display:flex;gap:24px}
+.hd nav a{text-decoration:none;font-size:14px;font-weight:500}
+.hd nav a:hover{text-decoration:underline}
+.cart-btn,.menu-btn{background:none;border:1px solid currentColor;border-radius:99px;padding:4px 16px;font-size:14px}
+.cart-btn b{display:inline-block;min-width:1.4em;background:var(--ember);color:#fff;border-radius:99px;text-align:center}
+.menu-btn{display:none}
+
+.btn{display:inline-block;border:1px solid transparent;border-radius:4px;padding:12px 28px;font-weight:700;text-decoration:none;text-align:center;background:none}
+.btn.primary{background:var(--ember);color:#fff}
+.btn.primary:hover{background:#c9450f}
+.btn.ghost,.btn.line{border-color:currentColor}
+
+.hero{position:relative;min-height:100svh;background:var(--forest);color:var(--snow);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:24px;padding:96px clamp(16px,5vw,72px) 48px}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-copy{position:relative;z-index:1}
+.hero h1{font-size:clamp(34px,4.6vw,68px);font-weight:800;margin-bottom:28px}
+.hero h1 span{display:block;white-space:nowrap}
+.hero p{max-width:30em;opacity:.9}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.slice-wrap{position:relative;justify-self:center;width:min(100%,82svh);perspective:1200px}
+#slice{width:100%;aspect-ratio:1;display:block;transition:transform .25s ease-out;filter:drop-shadow(0 30px 40px #0009)}
+.slice-wrap figcaption{text-align:center}
+#reburn{background:none;border:0;text-decoration:underline;font-size:13px;opacity:.75}
+
+.story{display:grid;grid-template-columns:1fr 1fr;padding:0 clamp(16px,5vw,72px)}
+.story-stick{position:sticky;top:0;height:100vh;display:grid;place-items:center;align-self:start}
+#rings{width:min(100%,70vh);aspect-ratio:1}
+.story-steps{padding:120px 0 20vh clamp(0px,4vw,64px)}
+.story-steps article{min-height:62vh;display:flex;flex-direction:column;justify-content:center;max-width:28em;opacity:.3;transition:opacity .4s}
+.story-steps article.on{opacity:1}
+.story-steps h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:12px}
+
+.engrave{background:var(--burn);color:var(--snow);padding:96px clamp(16px,5vw,72px)}
+.engrave-head{max-width:36em;margin-bottom:40px}
+.engrave-bench{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;max-width:1100px}
+.bench-view{background:repeating-linear-gradient(90deg,#0000 0 23px,#fff1 23px 24px),repeating-linear-gradient(0deg,#0000 0 23px,#fff1 23px 24px),#1b1b1b;border-radius:10px;padding:20px}
+#bench{width:100%;height:auto;display:block}
+.bench-ctl{display:grid;gap:18px}
+.bench-ctl label{display:grid;gap:4px;font-size:14px}
+fieldset{border:0;display:flex;gap:8px;flex-wrap:wrap}
+legend{font-size:14px;margin-bottom:6px}
+fieldset label input{position:absolute;opacity:0}
+fieldset label span{display:block;border:1px solid #fff6;border-radius:99px;padding:4px 20px;cursor:pointer}
+fieldset input:checked+span{background:var(--snow);color:var(--burn);font-weight:700}
+fieldset input:focus-visible+span{outline:3px solid var(--ember)}
+input:not([type=radio]):not([type=checkbox]):not([type=range]),select,textarea{width:100%;background:#fff;color:var(--forest);border:1px solid #b9c2be;border-radius:4px;padding:10px 12px}
+
+.shop{padding:96px clamp(16px,5vw,72px)}
+.shop-head{margin-bottom:36px}
+.note{font-size:14px;color:#56665f;margin:8px 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+.tabs button{background:none;border:1px solid var(--forest);border-radius:99px;padding:5px 20px}
+.tabs button[aria-pressed=true]{background:var(--forest);color:var(--snow)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:40px 24px}
+.item{display:flex;flex-direction:column;gap:8px}
+.item .pic{aspect-ratio:4/5;background:#dbe2de;border-radius:180px 180px 6px 6px;overflow:hidden;position:relative}
+.item .pic img,.item .pic canvas{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.item:hover .pic>*{transform:scale(1.05)}
+.tag{position:absolute;right:8px;bottom:8px;background:var(--forest);color:var(--snow);font-size:11px;padding:1px 10px;border-radius:99px}
+.item h3{font-size:18px}
+.item p{font-size:14px;line-height:1.7}
+.item .price{font:800 22px var(--mincho);margin-top:auto}
+.item .price small{font:400 12px var(--gothic)}
+.item .btn{padding:8px}
+
+.fire{position:relative;background:#1a0d07;color:var(--snow);padding:120px clamp(16px,5vw,72px)}
+#embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fire-in{position:relative;max-width:1100px;margin:auto;display:grid;gap:80px}
+.fire-num strong{font:800 clamp(120px,24vw,280px)/.9 var(--mincho);color:var(--nara)}
+.fire-num>span{font:600 48px var(--mincho)}
+.fire-num p{max-width:30em;font-size:18px;margin-top:16px}
+.fire-photos{display:grid;grid-template-columns:3fr 2fr;gap:16px}
+.fire-photos img{width:100%;height:420px;object-fit:cover;border-radius:6px}
+.refill{display:grid;grid-template-columns:280px 1fr;gap:40px;align-items:center}
+.refill img{border-radius:180px 180px 6px 6px;aspect-ratio:3/4;object-fit:cover}
+
+.places{padding:96px clamp(16px,5vw,72px)}
+.places h2{margin-bottom:32px}
+.places ul{list-style:none}
+.places li{display:grid;grid-template-columns:1.4fr 1.3fr 1.4fr 1.6fr auto;gap:16px;align-items:baseline;padding:20px 0;border-top:1px solid #13221d33;font-size:14px}
+.places h3{font-size:18px}
+
+.contact{background:#d9e1de;padding:96px clamp(16px,5vw,72px);display:grid;grid-template-columns:1fr 1.2fr;gap:56px}
+.contact p{margin:12px 0;max-width:26em}
+.tel a{font:800 30px var(--mincho)}
+#contactForm,.order-form{display:grid;gap:14px}
+#contactForm label,.order-form label{display:grid;gap:4px;font-size:14px}
+.result{white-space:pre-line;font-weight:700}
+
+footer{background:var(--forest);color:var(--snow);text-align:center;padding:56px 16px;font-size:13px}
+footer img{width:260px;margin:0 auto 16px}
+
+dialog{margin:0 0 0 auto;height:100%;max-height:100%;width:min(420px,100%);border:0;background:var(--snow);color:var(--forest);padding:24px}
+dialog::backdrop{background:#000a}
+.cart-head{display:flex;justify-content:space-between;align-items:center}
+.cart-head button,#cartList button{background:none;border:1px solid #13221d66;border-radius:4px;padding:0 10px}
+#cartList{list-style:none;margin:16px 0}
+#cartList li{display:flex;gap:10px;align-items:center;border-bottom:1px solid #13221d22;padding:10px 0;font-size:14px}
+#cartList span{flex:1}
+.total b{font:800 24px var(--mincho)}
+#checkout{width:100%;margin:16px 0}
+
+
+/* ---- 無垢材の質感と演出（fx.js が木目を作る） ---- */
+.hd.solid{background:var(--walnut,#2c1a10) center/2400px;box-shadow:0 4px 18px #0007}
+.hero{background:linear-gradient(#07131f,#12303f 55%,#3a4a45);overflow:hidden}
+.scene,.scene svg{position:absolute;inset:auto 0 0;width:100%}
+.scene{top:0;pointer-events:none}
+.scene svg{height:46%}
+#snow{z-index:1}
+.hero-copy,.slice-wrap{z-index:2;position:relative}
+.hero h1{font-size:clamp(36px,5.2vw,82px);text-shadow:0 4px 24px #000a}
+.ch{display:inline!important;animation:burn-in 1.1s both}
+@keyframes burn-in{
+  0%{color:#0000;text-shadow:0 0 0 #0000}
+  30%{color:#ffd27a;text-shadow:0 0 18px #ff6a1f,0 0 42px #ff3b00}
+  100%{color:var(--snow);text-shadow:0 4px 24px #000a}
+}
+.slice-wrap{width:min(100%,88svh)}
+.slice-wrap::before{content:"";position:absolute;inset:4% 4% 8%;border-radius:50%;box-shadow:0 0 90px 24px #ff8a3a55;animation:breathe 4s ease-in-out infinite alternate}
+@keyframes breathe{to{opacity:.35}}
+
+.band{overflow:hidden;background:var(--walnut,#2c1a10) center/2400px;transform:rotate(-2.2deg) scale(1.04);position:relative;z-index:3;margin:-26px 0;box-shadow:0 10px 30px #0008}
+.band+.story,.band+.shop{padding-top:40px}
+.band>div{display:flex;align-items:center;gap:36px;width:max-content;padding:14px 0;white-space:nowrap}
+.band b{font:800 clamp(30px,5vw,64px)/1.2 var(--mincho);color:#f2d3a2;text-shadow:0 0 14px #ff6a1f99,0 3px 0 #1c0d05}
+.band i{width:16px;height:16px;background:var(--ember);transform:rotate(45deg);box-shadow:0 0 18px var(--ember)}
+
+.story{background:var(--walnut,#2c1a10) center/2400px;color:var(--snow);padding-top:40px}
+.story h2{font-size:clamp(34px,5vw,60px)}
+.story-steps article{opacity:.35}
+.story-steps article.on{opacity:1}
+.story-steps article h3,.story-steps article p{text-shadow:0 2px 10px #000}
+.story-stick{grid-template-rows:1fr auto}
+#rings{width:min(100%,86vh);cursor:grab;touch-action:pan-y}
+#rings:active{cursor:grabbing}
+.drag-hint{font-size:12px;opacity:.75;padding-bottom:16px}
+
+.engrave{background:linear-gradient(#1c0d05aa,#1c0d05dd),var(--walnut,#2c1a10) center/2400px}
+.bench-view{box-shadow:0 30px 60px #000a,0 0 50px #ff6a1f44}
+
+.shop{background:var(--ash,#efe4cf) center/2400px}
+.shop .note{color:#4a3a2a}
+.tabs button{background:#fff8}
+.item{position:relative;background:var(--oak,#cfa26b) center/1800px;padding:12px 12px 16px;border-radius:200px 200px 10px 10px;box-shadow:0 2px 0 #fff6 inset,0 -5px 0 #5a341a55 inset,0 16px 30px #5a341a55;transition:transform .2s ease-out,box-shadow .2s;color:#24130a}
+.item::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),#fff7,#fff0 45%);mix-blend-mode:soft-light;transition:opacity .2s}
+.item:hover{box-shadow:0 28px 46px #5a341a88}
+.item:hover::after{opacity:1}
+.item h3,.item p,.item .price{padding:0 6px}
+.item .btn.line{background:#fff9}
+
+.fire-num strong{color:#ffb15a;text-shadow:0 0 30px #ff6a1f,0 0 90px #ff3b00}
+.fire{background:radial-gradient(120% 60% at 50% 100%,#7a2a08,#1a0d07 70%)}
+.places{background:var(--ash,#efe4cf) center/2400px}
+.contact{background:var(--oak,#cfa26b) center/2400px}
+.contact>*{background:#fbf6eee8;padding:32px;border-radius:8px;box-shadow:0 20px 40px #3a1f0d55}
+footer{background:var(--walnut,#2c1a10) center/2400px}
+
+.btn{transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{box-shadow:0 0 22px #e5561f88}
+.btn.primary:hover{box-shadow:0 0 36px #ff6a1f}
+.trail{position:fixed;inset:0;z-index:30;pointer-events:none}
+
+/* 商品札：写真の下は生成りの紙を敷いて読みやすくする */
+.item{gap:0;padding:10px}
+.item .pic{margin-bottom:-1px;border-radius:190px 190px 0 0}
+.item h3,.item p,.item .price{background:#fffaf2;padding:6px 14px 0;color:#24130a}
+.item h3{padding-top:14px;font-weight:800}
+.item p{font-weight:500}
+.item .price{margin-top:0;flex:1;display:flex;align-items:flex-end;gap:6px;padding-bottom:12px}
+.item p{padding-bottom:6px}
+.item .btn{margin-top:10px}
+.item .btn.line{background:#fffaf2}
+.shop-head{background:#fffaf2ee;border-radius:8px;padding:24px 28px;box-shadow:0 12px 30px #5a341a33}
+.shop .note{color:#24130a}
+
+/* 名入れ */
+.engrave-bench{align-items:start}
+.bench-view{position:sticky;top:80px}
+#bench{touch-action:none;cursor:move}
+.warn{color:#ffc27a;font-weight:700;font-size:14px;min-height:1.9em}
+.picker{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.picker button{background:none;border:1px solid #fff8;border-radius:4px;padding:8px 18px}
+.picker button[aria-pressed=true]{background:var(--snow);color:var(--burn);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:none;border:1px solid #fff6;border-radius:99px;padding:4px 16px;max-width:14em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--snow);color:var(--burn);font-weight:700}
+.mini{background:none;border:0;text-decoration:underline;font-size:13px;margin-right:8px}
+.mini:disabled{opacity:.4}
+fieldset{display:block}
+.bench-ctl .check{display:flex;gap:8px;align-items:center}
+.bench-ctl input[type=range],input[type=checkbox]{accent-color:var(--ember)}
+.hint{font-size:13px;border-left:3px solid var(--ember);padding-left:10px}
+.bench-ctl .actions{margin-top:0}
+#attach img{width:200px;border-radius:6px;background:#1b1b1b}
+#attach figcaption{font-size:13px}
+
+/* 商品のまとまりと寸法 */
+.group+.group{margin-top:64px}
+.group-title{display:inline-block;margin-bottom:28px;padding:10px 32px;border-radius:6px;background:var(--walnut,#2c1a10) center/1200px;color:#f2d3a2;font-size:clamp(20px,2.4vw,28px);box-shadow:0 10px 24px #3a1f0d55}
+.size-note{font-size:12px;opacity:.75}
+
+/* 焚き火 */
+.campfire{width:min(100%,760px);margin:-30px auto 0;text-align:center}
+.campfire h3{font-size:clamp(26px,3.4vw,42px);letter-spacing:.08em;color:#fff2d8}
+.fire-lead{color:#efd9bc;margin:6px 0 22px;font-size:clamp(14px,1.5vw,17px)}
+#campfire{display:block;width:100%;height:auto;border:1px solid #eab27250;border-radius:18px;cursor:pointer;touch-action:manipulation;box-shadow:0 14px 42px #10070366}
+.campfire-ctl{display:grid;justify-items:center;gap:12px;margin-top:22px}
+.fire-progress{display:flex;align-items:center;gap:8px;color:#ffce8d;font-size:14px;font-weight:700}
+.fire-progress span{font-variant-numeric:tabular-nums}
+#fed{line-height:1.7;text-wrap:balance;color:#fff4e6;font-size:clamp(15px,1.5vw,18px)}
+#feed{min-width:200px;border-radius:99px;box-shadow:0 4px 18px #fd67152e}
+#feed:focus-visible{outline:3px solid #ffd692;outline-offset:5px}
+@media(max-width:650px){#fed{min-height:3.4em}.campfire-ctl{margin-top:15px;gap:9px}}
+
+/* 動きのある仕掛け */
+.fuse{position:fixed;left:0;top:0;height:4px;z-index:40;pointer-events:none;background:linear-gradient(90deg,#6b2a0c,#ff7a2a);width:0}
+.fuse::after{content:"";position:absolute;right:-7px;top:-5px;width:14px;height:14px;border-radius:50%;background:radial-gradient(#fff 20%,#ffb347 45%,#ff5a1f00 70%);animation:flicker .18s infinite alternate}
+@keyframes flicker{to{transform:scale(1.5);opacity:.7}}
+.toss{position:fixed;z-index:50;width:54px;height:18px;margin-left:-27px;border-radius:5px;background:linear-gradient(#d7a873,#9a6537);border-left:8px solid #4b3324;box-shadow:0 0 16px #ff8a3a;pointer-events:none}
+.item.swing{transform-origin:50% -20px;animation:swing 1.5s ease-out both}
+@keyframes swing{0%{opacity:0;transform:translateY(-30px) rotate(-7deg)}30%{opacity:1;transform:rotate(5deg)}52%{transform:rotate(-3deg)}74%{transform:rotate(1.4deg)}100%{transform:rotate(0)}}
+h2.burn{animation:burn-head 1.4s ease-out}
+@keyframes burn-head{0%{opacity:0}35%{opacity:1;color:#ffb347;text-shadow:0 0 16px #ff6a1f,0 0 40px #ff3b00}}
+
+/* ご注文の流れとよくある質問 */
+.guide{background:#fbf6ee;padding:96px clamp(16px,5vw,72px)}
+.flow-tabs{margin-bottom:32px}
+.flow{list-style:none;counter-reset:step;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.flow li{counter-increment:step;position:relative;padding-top:76px}
+.flow li::before{content:counter(step);position:absolute;top:0;left:0;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--oak,#cfa26b) center/600px;border:4px solid #6d4526;font:800 22px var(--mincho);color:#24130a;z-index:1}
+.flow li:not(:last-child)::after{content:"";position:absolute;top:27px;left:56px;right:-28px;border-top:3px dashed #a5764a}
+.flow h3{font-size:19px;margin-bottom:6px}
+.flow p{font-size:14px}
+.faq-title{margin:88px 0 24px}
+.faq{max-width:860px}
+.faq details{border-bottom:1px solid #6d452655}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:18px 4px;font-weight:700}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:600 24px/1 var(--mincho);color:var(--ember)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 4px 20px;max-width:40em}
+
+/* 会社概要 */
+.company{background:var(--walnut,#2c1a10) center/2400px;color:var(--snow);padding:96px clamp(16px,5vw,72px)}
+.company h2{margin-bottom:24px}
+.company dl{max-width:820px;background:#130b06e6;border-radius:8px;padding:8px 28px}
+.company dl div{display:grid;grid-template-columns:8em 1fr;gap:12px;padding:14px 0;border-bottom:1px solid #fff2}
+.company dl div:last-child{border:0}
+.company dt{font-weight:700;color:#e8c091}
+
+@media (max-width:1280px){
+  .hd{gap:16px}
+  .hd nav{gap:14px}
+}
+@media (max-width:1080px){
+  .menu-btn{display:block}
+  .hd{gap:10px}
+  .brand,.cart-btn,.menu-btn{white-space:nowrap}
+  .brand{font-size:16px}
+  .brand img{width:32px}
+  .brand small{display:none}
+  .menu-btn,.cart-btn{padding:4px 12px}
+  .hd nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--forest);flex-direction:column;padding:16px 24px 24px}
+  .hd nav.open{display:flex}
+  .hero{grid-template-columns:1fr;padding-top:100px}
+  .hero h1{font-size:clamp(32px,9.5vw,56px)}
+  .story{grid-template-columns:1fr}
+  .engrave-bench{display:block}
+  .bench-view{position:sticky;top:60px;z-index:2;padding:8px;background-color:#1b1b1b;margin-bottom:16px}
+  #bench{max-height:38vh;width:auto;max-width:100%;margin:auto}
+  .warn{min-height:0;font-size:12px}
+  .shop-head{padding:20px 16px}
+  .company dl{padding:4px 16px}
+  .flow{grid-template-columns:1fr;gap:24px}
+  .flow li{padding:0 0 0 76px;min-height:56px}
+  .flow li:not(:last-child)::after{top:56px;bottom:-24px;left:27px;right:auto;border-top:0;border-left:3px dashed #a5764a}
+  .company dl div{grid-template-columns:1fr;gap:0}
+  .story-stick{height:48vh;top:56px;background:var(--walnut,#2c1a10) center/2400px;z-index:1;box-shadow:0 12px 20px #0008}
+  #rings{width:min(96vw,44vh)}
+  .drag-hint{display:none}
+  .slice-wrap::before{box-shadow:0 0 50px 10px #ff8a3a55}
+  .contact>*{padding:20px}
+  .contact{padding-inline:12px}
+  .story-steps{padding:24px 0 10vh}
+  .story-steps article{min-height:48vh}
+  .engrave-bench,.contact,.refill{grid-template-columns:1fr}
+  .refill img{max-width:260px}
+  .fire-photos{grid-template-columns:1fr}
+  .fire-photos img{height:280px}
+  .places li{grid-template-columns:1fr;gap:2px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+
+.hp{position:absolute;left:-9999px}
+
+/* 注文の画面 */
+dialog [hidden],.order-form[hidden]{display:none!important}
+.order-title{font:800 20px var(--mincho);margin:0}
+.order-form h3{margin:0}
+.summary{white-space:pre-line;font-size:13px;border-bottom:1px solid #13221d33;padding-bottom:10px;margin:0}
+#cartList small{display:block;font-size:12px;opacity:.75}
+.order-form .mini{justify-self:start;padding:0}
+#laser{margin:0;width:100%;max-width:100%;height:100%;max-height:100%;padding:0;background:var(--burn)}
+#laser .engrave{min-height:100%;padding:0 clamp(16px,5vw,72px) 72px}
+.laser-top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;height:60px;margin:0 calc(-1 * clamp(16px,5vw,72px));padding:0 clamp(16px,5vw,72px);background:#1c0d05f2}
+.laser-top button{background:none;border:1px solid currentColor;border-radius:99px;padding:4px 16px;font-size:14px}
+#laser .lead{max-width:44em;margin:16px 0 28px;font-size:14px}
+#laser .engrave-bench,#laser .order-form{margin-inline:auto}
+#laser .bench-view{top:76px}
+#laserForm{max-width:640px;margin-top:56px;padding:28px;border-radius:10px;background:var(--snow);color:var(--forest)}
+@media (max-width:1080px){#laser .bench-view{top:60px}}
+
+/* 詳細と購入 */
+.item-actions{display:flex;gap:8px;margin-top:auto}
+.item-actions .btn{flex:1;justify-content:center;text-align:center;padding-inline:8px}
+#cartList img{width:56px;height:56px;border-radius:6px;flex:none}
+.detail-pic img,.detail-pic canvas{display:block;width:100%;max-height:46vh;object-fit:contain;margin:14px 0;border-radius:8px}
+#detailList{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14px;white-space:pre-line}
+#detailList dt{font-weight:700}
+#detailList dd{margin:0}
+#detailBuy{width:100%}
+
+/* 表記ページ */
+.legal main{max-width:760px;margin:0 auto;padding:32px 20px 80px}
+.legal h1{font:800 clamp(22px,4vw,30px) var(--mincho)}
+.legal dt{font-weight:700;margin-top:22px;border-bottom:1px solid #13221d33}
+.legal dd{margin:8px 0 0}
+.legal mark{background:#ffe58a}
+.legal table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.5}
+.legal caption{text-align:left;font-size:13px;margin-bottom:6px}
+.legal th,.legal td{border:1px solid #13221d33;padding:5px 6px;text-align:right}
+.legal th:first-child{text-align:left}
+
+/* ================= 改善（注文の分かりやすさ・読みやすさ・操作性） ================= */
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:8px;top:-80px;z-index:100;background:#fff;color:#000;padding:10px 16px;border-radius:4px}
+.skip:focus{top:8px}
+body.lock{overflow:hidden}
+:focus-visible{outline:3px solid #ff8a3a;outline-offset:3px;box-shadow:0 0 0 6px #13221dcc}
+dialog :focus-visible,.shop :focus-visible,.guide :focus-visible,.places :focus-visible,.contact :focus-visible{box-shadow:0 0 0 6px #ffffffcc}
+
+/* 文字と背景のコントラストを上げる（WCAG AA相当） */
+.btn.primary{background:#c2410c;color:#fff}
+.btn.primary:hover{background:#9a3412}
+.cart-btn b{background:#c2410c}
+.note{color:#3f4f48}
+.shop .note,.guide .note{color:#24130a}
+.tabs button{min-height:44px}
+.tabs button[aria-pressed=true]::before,.chips button[aria-pressed=true]::before,.picker button[aria-pressed=true]::before{content:"✓ "}
+.btn{min-height:44px}
+.cart-btn,.menu-btn{min-height:44px}
+.mini{min-height:44px;padding:0 6px}
+#reburn,.still-btn{background:none;border:0;text-decoration:underline;font-size:13px;min-height:44px;padding:0 10px;color:inherit;opacity:.9}
+footer a{text-underline-offset:4px}
+footer p{margin:6px 0}
+footer .still-btn{opacity:.85}
+
+/* ファーストビュー */
+.hero .sell{font:800 clamp(18px,2vw,24px)/1.6 var(--mincho);opacity:1;max-width:26em;margin:-6px 0 14px;text-shadow:0 2px 12px #000a}
+.hero-tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.hero-tags li{border:1px solid #eef1efaa;background:#0006;border-radius:99px;padding:2px 14px;font-size:13px}
+.btn.textlink{color:var(--snow);text-decoration:underline;padding-inline:8px}
+.slice-wrap figcaption{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 8px}
+.slice-wrap .cap{flex-basis:100%;font-size:13px;opacity:.85}
+
+/* 注文の申し込みであることの案内 */
+.notice{border-left:4px solid #c2410c;background:#fff3e6;color:#24130a;padding:10px 14px;font-size:14px;line-height:1.7;border-radius:4px;margin:10px 0}
+.shop-foot{margin-top:28px}
+
+/* 商品カード：条件・用途・次の行動を文字で表示し、読みやすさを上げる */
+.item .pic{background:#e9e1d2}
+.item ul.cond{list-style:none;display:flex;flex-wrap:wrap;gap:6px;background:#fffaf2;padding:4px 14px 0}
+.item ul.cond li,#pickTags li{font-size:12px;line-height:1.5;font-weight:700;color:#4a2a10;background:#f4e3c8;border:1px solid #b07a45;border-radius:4px;padding:1px 8px}
+.item .uses{font-size:13px;color:#33261b}
+.item .uses b{margin-right:.6em;color:#6b3d17}
+.item .ship{font-size:13px;color:#33261b}
+.item .next{background:#fffaf2;padding:6px 14px 0;font-size:13px;font-weight:700}
+.item .next a,.detail-next a,#detailOffline a{color:#9a3412}
+.item .price{padding-bottom:6px}
+.item-actions{margin-top:0;background:#fffaf2;padding:6px 14px 14px;border-radius:0 0 6px 6px}
+.item .btn{margin-top:0}
+.item .btn.line{border-color:#13221d;background:#fff;color:#13221d}
+.item .pic .tag{background:#13221d;color:#fff;font-size:12px;padding:2px 10px}
+.pic-missing{display:grid;place-items:center;height:100%;background:#e8dcc6;color:#4a3a2a;font-size:13px;text-align:center;padding:12px}
+#pickTags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+
+/* 入力欄 */
+.field{display:grid;gap:4px;font-size:14px}
+.lbl{font-weight:700}
+.req,.opt{font-style:normal;font-size:11px;font-weight:700;border-radius:3px;padding:1px 6px;margin-left:6px;white-space:nowrap}
+.req{background:#9a3412;color:#fff}
+.opt{background:#e3e7e4;color:#33413b}
+.eg{color:#4b5a53;font-size:12px;line-height:1.6}
+.err{color:#b91c1c;font-weight:700;font-size:13px}
+.err:not(:empty)::before{content:"入力エラー：";}
+input[aria-invalid=true],select[aria-invalid=true],textarea[aria-invalid=true]{border:2px solid #b91c1c!important}
+input:not([type=radio]):not([type=checkbox]):not([type=range]),select,textarea{min-height:44px;font-size:16px}
+.qty{display:flex;gap:6px;align-items:center}
+.qty button,.qty-mini button{min-width:44px;min-height:44px;background:#fff;border:1px solid #13221d99;border-radius:4px;font-size:20px;line-height:1}
+.qty input{width:6em!important;text-align:center;flex:none}
+.qty-msg{color:#9a3412;font-weight:700;font-size:13px}
+.methods{white-space:pre-line;font-weight:700;margin:0}
+
+/* ダイアログ（購入パネル・カート・詳細）：画面内に収め、パネルの中だけスクロール */
+dialog{overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+dialog:not(#laser) .cart-head{position:sticky;top:0;z-index:3;margin:-24px -24px 12px;padding:12px 24px;background:var(--snow);border-bottom:1px solid #13221d22}
+.cart-head button,#cartList button{min-height:44px;min-width:44px;background:#fff}
+.cart-head h2{font:800 20px var(--mincho)}
+.dlg-foot{position:sticky;bottom:0;z-index:3;display:flex;flex-wrap:wrap;gap:8px;margin:12px -24px -24px;padding:12px 24px calc(12px + env(safe-area-inset-bottom));background:var(--snow);border-top:1px solid #13221d22}
+.dlg-foot .btn{flex:1 1 9em}
+#laserForm .dlg-foot{position:static;margin:12px -28px -28px;padding:12px 28px 16px}
+dialog h3:focus,dialog h2:focus{outline:none}
+#cartList{list-style:none;margin:12px 0}
+#cartList li{flex-wrap:wrap}
+#cartList li.empty{border:0}
+.qty-mini{display:flex;align-items:center;gap:6px}
+.qty-mini b{min-width:2em;text-align:center}
+#cartList .del{font-size:13px;color:#9a3412;border-color:#9a3412}
+.sum{border-top:1px solid #13221d33;margin:12px 0}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #13221d22;font-size:14px}
+.sum dt{font-weight:700}
+.sum dd{text-align:right;font-weight:700}
+.lines{width:100%;border-collapse:collapse;font-size:14px}
+.lines caption{text-align:left;font-weight:700;margin-bottom:4px}
+.lines th,.lines td{border-bottom:1px solid #13221d33;padding:6px 4px;text-align:left}
+.lines td{text-align:right;white-space:nowrap}
+.confirm{display:grid;grid-template-columns:7.5em 1fr;gap:8px 12px;font-size:14px}
+.confirm dt{font-weight:700}
+.confirm dd{white-space:pre-line;margin:0}
+.done-text{font-weight:700}
+.receipt{font-size:14px;font-weight:700}
+#cartComplete h3{font-size:24px}
+#detailList dd{margin:0}
+.detail-pic img,.detail-pic canvas{max-height:40vh}
+
+/* 販売場所 */
+.places .note{margin:-18px 0 24px}
+.stores{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.places .stores li{display:block;border:0;padding:20px;background:#fffaf2;border-radius:8px;box-shadow:0 8px 22px #5a341a33;font-size:14px}
+.stores dl{display:grid;grid-template-columns:5.5em 1fr;gap:6px 10px;margin:10px 0}
+.stores dt{font-weight:700;color:#6b3d17}
+.stores dd{margin:0}
+.stores .links{display:flex;flex-wrap:wrap;gap:8px 18px}
+.stores a{color:#9a3412}
+
+/* 動きを止める設定 */
+html.still *,html.still *::before,html.still *::after{animation:none!important;transition:none!important}
+html.still{scroll-behavior:auto}
+
+@media (max-width:1080px){
+  dialog{width:100%}
+  .dlg-foot .btn{flex-basis:100%}
+  .hero .sell{margin-top:0}
+}
+@media (max-width:480px){
+  dialog{padding:16px}
+  dialog:not(#laser) .cart-head{margin:-16px -16px 12px;padding:10px 16px}
+  .dlg-foot{margin:12px -16px -16px;padding-inline:16px}
+  #laserForm{padding:18px}
+  #laserForm .dlg-foot{margin:12px -18px -18px;padding-inline:18px}
+  .confirm{grid-template-columns:1fr;gap:0}
+  .confirm dd{margin-bottom:8px}
+  .hero-tags li{font-size:12px}
+  .stores dl{grid-template-columns:1fr;gap:0}
+  .stores dd{margin-bottom:6px}
+}
+
+/* パネルの幅と、下のボタンの位置 */
+dialog{max-width:100%}
+.cart-head button{white-space:nowrap;flex:none}
+.cart-head{gap:12px}
+#pickForm,#cartForm,#cartConfirm,#cartComplete{display:flex;flex-direction:column}
+#pickForm{min-height:calc(100dvh - 48px)}
+#cartForm,#cartConfirm,#cartComplete{min-height:calc(100dvh - 140px)}
+#cartForm[hidden],#cartConfirm[hidden],#cartComplete[hidden]{display:none!important}
+.dlg-foot{margin-top:auto}
+@media (max-width:480px){#pickForm{min-height:calc(100dvh - 32px)}}
+
+/* 一本の木の行き先：操作 */
+#rings{touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;outline:none}
+#rings.grab{cursor:grabbing}
+#rings:focus-visible{outline:3px solid #ffd36b;outline-offset:4px;border-radius:12px}
+.story-ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.story-ctl button{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #ffffff55;background:#00000044;color:var(--snow,#fff);cursor:pointer}
+.story-ctl button:hover{background:#ffffff22}
+.story-ctl button:focus-visible{outline:3px solid #ffd36b;outline-offset:2px}
+.story-stick{grid-template-rows:1fr auto auto}
+@media (max-width:760px){
+  .drag-hint{display:block;font-size:12px;margin:0}
+  .story-ctl{margin-top:2px}.story-ctl button{min-height:36px;font-size:12px;padding:0 10px}
+  .story-stick{height:56vh}
+  #rings{width:min(100%,46vh)}
+}
+html.still .story-steps article{opacity:1}
+/* 固定ヘッダーと操作欄の分を確保する */
+.story{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.story-stick{top:76px;height:calc(100vh - 80px);min-width:0}
+#rings{width:min(100%,calc(100vh - 176px));height:auto}
+html.still #storyPlay{display:none}
+@media(max-width:1080px){
+  .story{grid-template-columns:minmax(0,1fr)}
+  .story-stick{top:64px;height:48vh}
+  #rings{width:min(100%,calc(48vh - 56px))}
+  .story-stick .drag-hint{display:none}
+  .story-ctl{margin:0 0 6px;gap:5px}
+  .story-ctl button{min-height:36px;font-size:12px;padding:0 8px}
+  .story-steps article{min-height:40vh}
+  .story-steps{padding-bottom:12vh}
+}
+
+/* 商品選びとお問い合わせ */
+.hero h1{font-size:clamp(38px,3.85vw,72px);line-height:1.38;margin-bottom:24px}
+.hero .sell{font-size:clamp(17px,1.48vw,24px);line-height:1.8}
+.hero .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:440px;gap:12px;margin:26px 0 16px}
+.hero .actions .btn{padding:13px 4px}
+.hero-local{font-size:14px;color:#e0e9e6}
+.hero-local a{color:white;text-underline-offset:5px}
+.hero .btn.primary,.item .btn.primary,.contact .btn.primary,dialog .btn.primary{box-shadow:0 3px 8px #561b0017}
+.shop,.places{background:linear-gradient(#fffaf1dc,#faf3e6dd),var(--ash,#efe4cf) center/1900px}
+.shop,.places,.guide,.company,.contact{padding-block:clamp(52px,6.5vw,96px)}
+.band+.shop{padding-top:72px}
+.shop-head{background:none;box-shadow:none;padding:0;margin-bottom:32px}
+.shop-head .note,.places .note,.laser-intro{line-height:1.75;color:#524435;font-size:15px;margin:6px 0}
+.shop .tabs{gap:8px}
+.shop .tabs button{font-weight:700}
+.shop .group-title{font-size:clamp(23px,2.15vw,32px);display:flex;align-items:center;gap:18px;background:none;color:var(--forest);box-shadow:none;padding:0;margin:0 0 14px}
+.group-title::after{content:"";height:1px;background:#c8b798;flex:1}
+.group[hidden],.item[hidden]{display:none}
+.group[hidden]+.group{margin-top:0}
+.wood-choice{display:flex;flex-wrap:wrap;gap:8px}
+.wood-choice button{background:#fffdf8;border:1px solid #bda988;border-radius:7px;font-size:14px;min-height:44px;padding:6px 14px;color:#49301d}
+.wood-choice button[aria-pressed=true]{background:#f9e6ce;border-color:#963509;color:#842907;font-weight:700}
+.wood-choice button[aria-pressed=true]::before{content:"✓ "}
+.wood-count{font-size:13px;color:#604d38;margin:12px 0}
+.laser-intro{margin-bottom:20px}
+.shop .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 18px}
+.shop .item,.shop .item:hover{background:#fffdf8;border:1px solid #dfd6c6;border-radius:14px;box-shadow:0 5px 16px #44260d0c;padding:0;overflow:hidden;min-width:0}
+.shop .item::after{display:none}
+.shop .item .pic{aspect-ratio:1.36;border-radius:0;margin:0;flex:none;background:#e0dfd4}
+.shop .item .pic canvas{object-fit:contain;background:#e1e0d6}
+.shop .item:hover .pic>*{transform:none}
+.shop .item :where(h3,p,.price,.cond,.item-actions){background:none;padding:0;margin:0 16px}
+.shop .item h3{font-size:clamp(17px,1.37vw,21px);margin-top:16px;line-height:1.5}
+.shop .item .desc{font-size:14px;font-weight:400;color:#584e44;line-height:1.65;margin-top:6px}
+.shop .item .cond{margin-block:12px;gap:5px}
+.shop .item .cond li{border:none;background:#f1ecdf;border-radius:4px;padding:3px 6px;color:#574127}
+.shop .item .price{margin-top:auto;padding:12px 0;border-top:1px solid #e8dece;flex:0 0 auto;font-size:23px;align-items:baseline}
+.shop .item[data-category=laser] .price{font-size:18px}
+.shop .item .item-actions{margin-bottom:16px}
+.shop .item-actions .btn{display:flex;align-items:center;min-height:46px;line-height:1.4;font-size:14px;padding:8px 3px;border-radius:7px}
+.shop .item-actions .line{flex:.9}
+.shop .item-actions .primary{flex:1.1}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.still) .item{animation:reveal-card .22s ease-out}
+  @keyframes reveal-card{from{opacity:.6}to{opacity:1}}
+}
+.places h2{margin-bottom:12px}
+.places .stores{margin-top:24px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.places .stores li{display:flex;flex-direction:column;align-items:stretch;background:#fffdf8;border:1px solid #dfd6c6;box-shadow:0 4px 16px #44260d0d;border-radius:14px;gap:0}
+.stores dl{grid-template-columns:4.3em minmax(0,1fr);gap:8px;line-height:1.65;margin:14px 0}
+.stores dd{margin:0}
+.stores details{margin-top:auto;border-top:1px solid #e2d8c7}
+.stores summary{cursor:pointer;font-weight:700;color:#654227;padding:10px 0}
+.stores .links{display:flex;gap:8px;margin:6px 0 0}
+.stores .links a{display:flex;flex:1;align-items:center;justify-content:center;border:1px solid #294638;border-radius:7px;min-height:44px;text-decoration:none;font-weight:700;color:#183629}
+.stores .links a:first-child{background:#183629;color:white}
+.company,.contact,.guide{background:#faf7f0;color:#182d25}
+.company{background:#f2ede3}
+.company dl{background:#fffdf9;max-width:1000px}
+.company dl div{border-color:#e0d9ca}
+.company dt{color:#70441f}
+.company a{color:#7a360f}
+.contact{display:block;background:linear-gradient(#fff9eb70,#fff7e87d),var(--ash,#f5efe5) center/1600px}
+#contactForm{max-width:800px;margin-inline:auto;padding:clamp(20px,4vw,48px);background:#fffdf9;border:1px solid #e3dbce;box-shadow:0 10px 36px #472b121c;border-radius:14px;gap:18px}
+#contactTitle{text-align:center;font-size:clamp(26px,3vw,36px)}
+#contactForm p{max-width:none;margin:0;overflow-wrap:anywhere}
+#contactForm p a{color:#853615;text-underline-offset:3px}
+#contactForm .result:empty{display:none}
+#contactForm .field{min-width:0}
+#contactForm .btn{border-radius:7px}
+.company{background:linear-gradient(#1d0e0877,#29140d55),var(--walnut,#382116) center/1800px}
+.company h2,.company dl{max-width:920px;margin-inline:auto}
+.company dl{border:1px solid #e3dbce;border-radius:14px;box-shadow:0 12px 34px #180b074d}
+.company h2{color:#fff8ea;text-shadow:0 2px 6px #150c08}
+#contactTitle,.company h2{display:flex;align-items:center;justify-content:center;gap:16px}
+#contactTitle::before,#contactTitle::after,.company h2::before,.company h2::after{content:"";width:clamp(30px,6vw,80px);height:4px;border-block:1px solid #ae7941}
+.company h2::before,.company h2::after{border-color:#e3ba87}
+#contactForm :is(input,textarea,select){background-color:white}
+@media(max-width:650px){.contact{padding-inline:18px;background-size:auto,1100px}.company{background-size:auto,1250px}}
+.company dd{overflow-wrap:anywhere}
+.company-social{display:flex;flex-wrap:wrap;gap:4px 24px}
+@media(min-width:760px){
+  #contactForm{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+  #contactForm>:not(.field),#contactForm .contact-wide{grid-column:1/-1}
+  #contactForm .btn{width:min(100%,360px);justify-self:center}
+}
+@media(max-width:1190px){.shop .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1080px){
+ .hero{padding-top:86px;gap:18px;text-align:center}
+ .hero h1{font-size:clamp(26px,8.25vw,55px);margin-bottom:14px}
+ .hero .sell{margin:0 auto;font-size:clamp(14px,3.9vw,19px)}
+ .hero .actions{margin:18px auto 12px}
+ .hero-local{font-size:13px}
+ .slice-wrap{width:min(85vw,44svh,460px)}
+ .places .stores{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .contact>*{padding:22px}
+}
+@media(max-width:900px){.shop .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+ .hero .actions .btn{font-size:15px;padding:11px 4px}
+ .hero-local{font-size:12px}
+ .slice-wrap .cap{font-size:12px}
+ .shop .grid,.places .stores{grid-template-columns:minmax(0,1fr);gap:18px}
+ .shop .tabs button{padding-inline:12px;font-size:14px}
+ .shop .tabs{gap:6px}
+ .shop-head .note{font-size:14px}
+ .shop .item .pic{aspect-ratio:1.53}
+ .shop .item h3{font-size:19px}
+ .shop .item-actions .btn{font-size:15px}
+ .wood-choice{gap:6px}
+ .wood-choice button{padding:5px 9px;font-size:13px}
+ .group+.group{margin-top:42px}
+ .contact>*{padding:18px}
+ .stores .links a{font-size:13px}
+}
+
+.shop .item .pic{margin-bottom:14px}
+.shop .item h3{margin-top:0}
+.shop .item .desc{margin-top:6px}
+.shop .item .cond{padding:0 16px;margin:12px 0}
+.shop .item .price{padding:12px 0;margin: auto 16px 0}
+.shop .item .item-actions{padding:0;margin:0 16px 16px}
+.shop .item .pic canvas{background:#dbe2de}
+#laser .laser-top button{white-space:nowrap;flex:none;min-height:44px}
+#laser .laser-top h2{font-size:clamp(16px,4.4vw,20px);line-height:1.35;text-wrap:balance}
+#laser .laser-top{height:auto;min-height:60px;padding-block:6px}
+dialog:not(#laser),dialog:not(#laser) .cart-head,dialog .dlg-foot,#laserForm{background:#fffcf6}
+dialog:not(#laser) .cart-head{margin-bottom:18px}
+dialog:not(#laser){scroll-padding-block:90px 152px}
+dialog .btn{border-radius:7px}
+@media(max-width:560px){
+  #cartList li:not(.empty){display:grid;grid-template-columns:auto 1fr auto;gap:10px 14px;padding:14px 0}
+  #cartList li>span{grid-column:1/-1;overflow-wrap:anywhere;font-weight:700}
+  #cartList img+span{grid-column:2/-1}
+  #cartList small{font-size:13px;font-weight:400;opacity:1;color:#514a41}
+  #cartList .qty-mini{grid-column:1/3}
+  #cartList .del{grid-column:3}
+  #laser .laser-top button{padding:4px 12px}
+  #laser .bench-view{top:60px}
+  .cart-head h2{font-size:18px}
+}
+
+/* 木製品の使用例。ロゴとQRにラベルを重ねない */
+.shop .item[data-category=laser] .pic{aspect-ratio:3/2;background:#eee6d9}
+.shop .item[data-category=laser] .pic .tag{inset:5px auto auto 6px;font-size:10px;line-height:1.4;padding:1px 7px;background:#17271fe6}
+
+.qr-example{position:relative;aspect-ratio:3/2;width:100%;margin:auto}
+.qr-example svg{pointer-events:none}
+.qr-example>svg{position:absolute;inset:0;width:100%;height:100%}
+.detail-pic .qr-example{max-width:60vh;margin:14px auto}
+.detail-pic .qr-example img{margin:0;height:auto}
+#detailPic>img{height:auto}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kitanihonmokuzai.github.io/sns/sitemap.xml
