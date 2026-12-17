@@ -418,7 +418,7 @@
   const PR = Array.from({ length: 96 }, (_, i) => { const r = rng(900 + i); return [r(), r(), r(), r()]; });
 
   // ---- 状態 ----
-  let pShown = 0, pTarget = 0, dragYaw = 0, vel = 0, dragging = false, lastDrag = 0, intro = still ? 1 : 0, introT = 0, engrT = 0;
+  let pShown = 0, pTarget = 0, intro = still ? 1 : 0, introT = 0, engrT = 0;
   let visible = false, running = false, rafId = 0, last = 0, playFrom = null, ctxLost = false;
   const E_TOTAL = 3.8;
   const arts = [...story.querySelectorAll('[data-step]')];
@@ -562,7 +562,7 @@
 
   function frame(t) {
     cam = camOf(pShown);
-    camYaw = cam.yaw + dragYaw;
+    camYaw = cam.yaw;
     const p = pShown;
     const fire = ramp(p,3.79,3.99) * (1-ramp(p,4.29,4.45)+.72*ramp(p,5.39,5.67));
     const fuelAlpha = 1-ramp(p,4.32,4.48)+ramp(p,5.39,5.63);
@@ -731,16 +731,6 @@
       if (pShown >= 4.81) engrT = Math.max(E_TOTAL*ramp(pShown,5.02,5.4), Math.min(E_TOTAL*ramp(pShown,4.81,4.98),engrT+dt));
       else engrT = 0;
     }
-    // ドラッグの慣性・戻り
-    if (!dragging && !still) {
-      dragYaw += vel * dt; vel *= Math.exp(-dt * 3.4);
-      if (Math.abs(vel) < 0.02) {
-        vel = 0;
-        if (now-lastDrag > 2200) dragYaw *= Math.exp(-dt*.9);
-        if (Math.abs(dragYaw) <= .003) dragYaw = 0;
-      }
-    }
-    dragYaw = clamp(dragYaw, -1.25, 1.25);
     if (playFrom) {
       // 再生中も対応する説明を表示。ユーザーのスクロールで解除する。
       const i = Math.min(5,Math.floor(pShown));
@@ -750,7 +740,7 @@
       highlight(pShown);
     }
     frame(now);
-    const need = Math.abs(pTarget - pShown) > 0.0004 || (!still && (Math.abs(vel) > 0.01 || Math.abs(dragYaw) > 0.003)) || intro < 1 || playFrom ||
+    const need = Math.abs(pTarget - pShown) > 0.0004 || intro < 1 || playFrom ||
       (!still && (G_fire > 0.02 || (pShown >= 4.81 && engrT < E_TOTAL*ramp(pShown,4.81,4.98))));
     if (need && visible && !document.hidden && !ctxLost) rafId = requestAnimationFrame(tick); else running = false;
   }
@@ -764,24 +754,10 @@
   cv.addEventListener('contextlost', e => { e.preventDefault(); ctxLost = true; });
   cv.addEventListener('contextrestored', () => { ctxLost = false; boardDrawn = -1; kick(); });
 
-  // ---- 操作：ドラッグ（マウス・タッチ）、キーボード、ボタン、再生 ----
-  let dx0 = 0, dragTime = 0;
-  cv.addEventListener('pointerdown', e => { dragging = true; dx0 = e.clientX; dragTime = e.timeStamp; vel = 0; cv.setPointerCapture(e.pointerId); cv.classList.add('grab'); kick(); });
-  cv.addEventListener('pointermove', e => {
-    if (!dragging) return;
-    const dx = e.clientX - dx0, dt = Math.max(1, e.timeStamp - dragTime) / 1000;
-    dragYaw += dx * 0.008; vel = lerp(vel, (dx * 0.008) / dt, 0.4); dx0 = e.clientX; dragTime = e.timeStamp; lastDrag = e.timeStamp; kick();
-  });
-  const endDrag = e => { if (!dragging) return; dragging = false; lastDrag = performance.now(); vel = clamp(vel, -3, 3); cv.classList.remove('grab'); kick(); };
-  cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag);
-  const nudge = d => { if (still) { dragYaw += d*.24; kick(); return; } vel = d * 2.4; lastDrag = performance.now(); kick(); };
-  cv.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { nudge(-1); e.preventDefault(); } else if (e.key === 'ArrowRight') { nudge(1); e.preventDefault(); } else if (e.key === 'Home') { dragYaw = 0; kick(); } });
-  const $ = id => document.getElementById(id);
-  if ($('storyLeft')) $('storyLeft').onclick = () => nudge(-1);
-  if ($('storyRight')) $('storyRight').onclick = () => nudge(1);
-  if ($('storyPlay')) $('storyPlay').onclick = () => {
+  // 最初から再生
+  const replay = document.getElementById('storyPlay');
+  if (replay) replay.onclick = () => {
     if (still) return;
-    dragYaw = vel = 0;
     pShown = 0; pTarget = 0; engrT = 0; playFrom = { elapsed: 0 };
     highlight(0);
     kick();

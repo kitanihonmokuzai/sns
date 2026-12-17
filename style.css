@@ -156,9 +156,6 @@ dialog::backdrop{background:#000a}
 .story-steps article.on{opacity:1}
 .story-steps article h3,.story-steps article p{text-shadow:0 2px 10px #000}
 .story-stick{grid-template-rows:1fr auto}
-#rings{width:min(100%,86vh);cursor:grab;touch-action:pan-y}
-#rings:active{cursor:grabbing}
-.drag-hint{font-size:12px;opacity:.75;padding-bottom:16px}
 
 .engrave{background:linear-gradient(#1c0d05aa,#1c0d05dd),var(--walnut,#2c1a10) center/2400px}
 .bench-view{box-shadow:0 30px 60px #000a,0 0 50px #ff6a1f44}
@@ -303,7 +300,6 @@ h2.burn{animation:burn-head 1.4s ease-out}
   .company dl div{grid-template-columns:1fr;gap:0}
   .story-stick{height:48vh;top:56px;background:var(--walnut,#2c1a10) center/2400px;z-index:1;box-shadow:0 12px 20px #0008}
   #rings{width:min(96vw,44vh)}
-  .drag-hint{display:none}
   .slice-wrap::before{box-shadow:0 0 50px 10px #ff8a3a55}
   .contact>*{padding:20px}
   .contact{padding-inline:12px}
@@ -506,16 +502,11 @@ dialog{max-width:100%}
 @media (max-width:480px){#pickForm{min-height:calc(100dvh - 32px)}}
 
 /* 一本の木の行き先：操作 */
-#rings{touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;outline:none}
-#rings.grab{cursor:grabbing}
-#rings:focus-visible{outline:3px solid #ffd36b;outline-offset:4px;border-radius:12px}
 .story-ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
 .story-ctl button{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #ffffff55;background:#00000044;color:var(--snow,#fff);cursor:pointer}
 .story-ctl button:hover{background:#ffffff22}
 .story-ctl button:focus-visible{outline:3px solid #ffd36b;outline-offset:2px}
-.story-stick{grid-template-rows:1fr auto auto}
 @media (max-width:760px){
-  .drag-hint{display:block;font-size:12px;margin:0}
   .story-ctl{margin-top:2px}.story-ctl button{min-height:36px;font-size:12px;padding:0 10px}
   .story-stick{height:56vh}
   #rings{width:min(100%,46vh)}
@@ -525,12 +516,11 @@ html.still .story-steps article{opacity:1}
 .story{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .story-stick{top:76px;height:calc(100vh - 80px);min-width:0}
 #rings{width:min(100%,calc(100vh - 176px));height:auto}
-html.still #storyPlay{display:none}
+html.still .story-ctl{display:none}
 @media(max-width:1080px){
   .story{grid-template-columns:minmax(0,1fr)}
   .story-stick{top:64px;height:48vh}
   #rings{width:min(100%,calc(48vh - 56px))}
-  .story-stick .drag-hint{display:none}
   .story-ctl{margin:0 0 6px;gap:5px}
   .story-ctl button{min-height:36px;font-size:12px;padding:0 8px}
   .story-steps article{min-height:40vh}
