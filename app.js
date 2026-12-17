@@ -23,7 +23,7 @@
   //   art は刻印プレビューのキー。生成した使用例には sample を指定する
   // ─────────────────────────────────────────────
   const ITEMS = [
-    { id: 'allinone', category: 'wood', name: '巾着薪 板状薪入り 5kg', desc: '小割薪・焚付材・板状薪のセット。板はまな板や台にも使えます。', price: 1800, priceLabel: '税込',
+    { id: 'allinone', code: 'S-001', category: 'wood', name: '巾着薪 板状薪入り 5kg', desc: '小割薪・焚付材・板状薪のセット。板はまな板や台にも使えます。', price: 1800, priceLabel: '税込',
       image: 'img/set-ita.jpg', imageAlt: '巾着バッグに入った、小割薪・焚付材・板状薪のセット', imageStatus: 'actual',
       tags: ['本社で引き取り可', '宅配便は送料別'], uses: ['焚き付け用', '少量パック'], availability: '', shippingNote: '宅配便の送料はお客様のご負担です。',
       buy: true, delivery: ['本社で引き取り', '宅配便（送料はお客様負担）'] },
@@ -51,15 +51,16 @@
       image: 'img/craft-qr.webp', imageAlt: 'カフェのカウンターに置いた北日本木材のInstagramのQRコードプレート', imageStatus: 'sample' },
     { id: 'ornament', category: 'laser', name: '木製オーナメント', desc: 'ツリーや窓辺に吊るす木の飾り。雪の結晶やお好きな模様を刻めます。', art: 'ornament', uses: ['クリスマス', '季節の飾り'],
       image: 'img/craft-ornament.webp', imageAlt: 'モミの木に吊るした雪の結晶の刻印入りの星形オーナメント', imageStatus: 'sample' },
-    { id: 'frecon', category: 'wood', name: 'フレコン薪 約600kg', desc: '本社から半径30km以内は配送無料。荷下ろしの場所が必要です。', price: 19800, priceLabel: '税込',
+    { id: 'frecon', code: 'S-012', category: 'wood', name: 'フレコン薪 約600kg', desc: '本社から半径30km以内は配送無料。荷下ろしの場所が必要です。', price: 19800, priceLabel: '税込',
       image: 'img/frecon.jpg', imageAlt: 'フレコンバッグに詰まった広葉樹の薪', imageStatus: 'actual',
       tags: ['半径30km以内は配送無料', '30km超は送料別', '大量注文は要相談'], uses: ['大量購入'], availability: '', shippingNote: '荷下ろし・設置ができる十分な場所が必要です。',
       buy: true, space: true, delivery: ['配送（半径30km以内は無料）', '30kmより遠い・わからない（送料は別途）'], note: 'フレコンは手下ろしでのお渡しです。荷下ろしと設置ができる十分な場所が必要です。' },
-    { id: 'owari', category: 'wood', name: '大割薪 1㎥', desc: '火持ち重視の方へ。配送は半径30km以内です。', price: 29800, priceLabel: '税込',
+    { id: 'owari', code: 'S-013', category: 'wood', name: '大割薪 1㎥', desc: '火持ち重視の方へ。配送は半径30km以内です。', price: 29800, priceLabel: '税込',
       image: 'img/owari.jpg', imageAlt: '大きく割った広葉樹の薪', imageStatus: 'actual',
       tags: ['期間限定', '在庫確認推奨', '配送は半径30km以内', '配送料は別（4,000円／6,000円）', '大量注文は要相談'], uses: ['火持ち重視', '大量購入'], availability: '在庫はお問い合わせください', shippingNote: '',
       buy: true, delivery: ['本社で引き取り（配送料なし）', '配送・リフトあり（4,000円）', '配送・リフトなし／ユニック（6,000円）'], note: '配送は本社から半径30km以内に限ります。荷下ろし場所の状況は、注文の備考欄にご記入ください。' }
   ];
+  window.LP_ITEMS = ITEMS; // lp-sync.js（価格・在庫の連携）用
   const canBuy = p => !!(p.buy || p.art);
   const isDelivery = d => !d.includes('引き取り');
 

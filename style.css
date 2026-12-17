@@ -679,3 +679,12 @@ dialog .btn{border-radius:7px}
 .detail-pic .qr-example{max-width:60vh;margin:14px auto}
 .detail-pic .qr-example img{margin:0;height:auto}
 #detailPic>img{height:auto}
+
+/* ダッシュボード連携（lp-sync.js）: 在庫状況バッジ */
+.stock-badge{display:inline-block;margin:.35rem 0 0;padding:.15rem .6rem;border-radius:999px;font-size:.82rem;font-weight:700;background:#e7f0e4;color:#2f5d33;border:1px solid #b9d2b2}
+.stock-badge.stock-low{background:#fdf3e0;color:#8a5a12;border-color:#ecd3a3}
+.stock-badge.stock-out{background:#f7e8e4;color:#8c3b2a;border-color:#e3bda9}
+/* イベント出店のお知らせ */
+.event-note{max-width:880px;margin:0 auto;padding:2.5rem 1.25rem;text-align:center}
+.event-note h2{margin:0 0 .8rem}
+.event-note p{margin:.4rem 0;line-height:1.8}
