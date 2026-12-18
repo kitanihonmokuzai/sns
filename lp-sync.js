@@ -10,6 +10,16 @@
     'outdoor base WAKI': 'outdoorbace WAKI',
   };
   const yen = (n) => n.toLocaleString('ja-JP') + '円';
+  // 商品ID振り直し（2026-12-18）の移行SQL実行前でも同期できるよう、
+  // 新コードで引いて商品名が合わなければ旧コードで引く
+  // （移行前は新コードが別商品を指すため、名前で確認する）。
+  const CODE_FALLBACKS = { 'S-009': 'S-012', 'S-010': 'S-013' };
+  const NAME_KEYWORDS = {
+    allinone: 'オールインワン',
+    kobataba: '小束薪',
+    frecon: 'フレコン薪',
+    owari: '大割薪',
+  };
 
   fetch(ENDPOINT, { headers: { Accept: 'application/json' } })
     .then((res) => {
@@ -24,7 +34,15 @@
       // 商品価格と在庫状況（code が付いた商品のみ）
       for (const item of window.LP_ITEMS || []) {
         if (!item.code) continue;
-        const master = byCode.get(item.code);
+        const keyword = NAME_KEYWORDS[item.id];
+        const candidates = [item.code, CODE_FALLBACKS[item.code]]
+          .filter(Boolean)
+          .map((code) => byCode.get(code))
+          .filter(Boolean);
+        const master =
+          candidates.find(
+            (c) => !keyword || (c.name || '').includes(keyword),
+          ) || null;
         if (!master) continue;
         const card = document.querySelector(
           `.item[data-product="${item.id}"]`,
