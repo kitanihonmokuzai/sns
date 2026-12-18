@@ -14,6 +14,12 @@
   // 新コードで引いて商品名が合わなければ旧コードで引く
   // （移行前は新コードが別商品を指すため、名前で確認する）。
   const CODE_FALLBACKS = { 'S-009': 'S-012', 'S-010': 'S-013' };
+  // S-001 の公式2パターン。マスタがこれと一致する場合だけ上書きし、
+  // 一致しなければ静的な公式パターンを維持する（3つ目等を増やさない）。
+  const OFFICIAL_S001_VARIANTS = [
+    '板状の大割薪入り（小割薪・焚付材）',
+    '小割薪・焚付材のみ',
+  ];
   const NAME_KEYWORDS = {
     allinone: 'オールインワン',
     kobataba: '小束薪',
@@ -48,7 +54,14 @@
           `.item[data-product="${item.id}"]`,
         );
         if (Array.isArray(master.variants) && master.variants.length) {
-          item.variants = master.variants;
+          const isS001 = item.code === 'S-001' || item.id === 'allinone';
+          const matchesOfficial =
+            master.variants.length === OFFICIAL_S001_VARIANTS.length &&
+            OFFICIAL_S001_VARIANTS.every((v) => master.variants.includes(v));
+          if (!isS001 || matchesOfficial) {
+            item.variants = master.variants;
+          }
+          // S-001 で公式2パターンと一致しない場合は静的表示を維持する
         }
         if (typeof master.price === 'number' && master.price > 0) {
           item.price = master.price; // カート計算にも反映する

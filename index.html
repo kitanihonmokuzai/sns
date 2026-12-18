@@ -705,7 +705,7 @@
       <small class="eg">2点以上のご注文、大量注文、配送地域外への配送は別途お見積りとなる場合があります。</small>
       <span class="qty-msg" role="status"></span><span class="err" role="alert"></span>
     </div>
-    <label class="field" id="patternRow" hidden><span class="lbl">パターン<em class="req">必須</em></span><select name="pattern"></select><span class="err" role="alert"></span></label>
+    <label class="field" id="patternRow" hidden><span class="lbl">パターン<em class="req">必須</em></span><select name="pattern" required data-missing="パターンを選択してください。"><option value="">選択してください</option></select><span class="err" role="alert"></span></label>
     <label class="field"><span class="lbl">受け取り方法<em class="req">必須</em></span><select name="delivery"></select><span class="err" role="alert"></span></label>
     <label class="field" id="spaceRow" hidden><span class="lbl">荷下ろし・設置の場所<em class="req">必須</em></span><select name="space"><option>十分なスペースあり</option><option>相談したい</option></select><span class="err" role="alert"></span></label>
     <p class="note" id="pickNote"></p>

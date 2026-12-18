@@ -351,7 +351,8 @@
     $('pickTags').replaceChildren(...p.tags.map(t => Object.assign(document.createElement('li'), { textContent: t })));
     pickForm.elements.delivery.replaceChildren(...p.delivery.map(d => new Option(d)));
     $('patternRow').hidden = !p.variants;
-    if (p.variants) pickForm.elements.pattern.replaceChildren(...p.variants.map(v => new Option(v)));
+    // パターンは未選択（プレースホルダ）から始める。自動で先頭を選ばない。
+    if (p.variants) pickForm.elements.pattern.replaceChildren(new Option('選択してください', ''), ...p.variants.map(v => new Option(v)));
     $('spaceRow').hidden = !p.space;
     $('pickNote').textContent = p.note || '';
     $('pickNote').hidden = !p.note;
@@ -361,6 +362,14 @@
     e.preventDefault();
     pickQty.fix();
     if (!validate(pickForm)) return;
+    // パターンがある商品は未選択のままカートに入れない（必須チェックの二重確認）
+    if (picking.variants && !picking.variants.includes(pickForm.elements.pattern.value)) {
+      const err = $('patternRow').querySelector('.err');
+      if (err) err.textContent = 'パターンを選択してください。';
+      pickForm.elements.pattern.setAttribute('aria-invalid', 'true');
+      pickForm.elements.pattern.focus();
+      return;
+    }
     const go = e.submitter?.value === 'go';
     const f = fields(pickForm), n = Number(f.n), p = picking;
     const line = { id: p.id, pattern: p.variants ? f.pattern : '', delivery: f.delivery, space: p.space ? f.space : '' };
