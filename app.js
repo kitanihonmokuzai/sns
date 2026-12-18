@@ -23,16 +23,13 @@
   //   art は刻印プレビューのキー。生成した使用例には sample を指定する
   // ─────────────────────────────────────────────
   const ITEMS = [
-    { id: 'allinone', code: 'S-001', category: 'wood', name: '巾着薪 板状薪入り 5kg', desc: '小割薪・焚付材・板状薪のセット。板はまな板や台にも使えます。', price: 1800, priceLabel: '税込',
-      image: 'img/set-ita.jpg', imageAlt: '巾着バッグに入った、小割薪・焚付材・板状薪のセット', imageStatus: 'actual',
+    { id: 'allinone', code: 'S-001', category: 'wood', name: '広葉樹薪オールインワンセット', desc: '巾着バッグに約5kg。板状の大割薪入りと、小割薪・焚付材のみの2パターンから選べます。', price: 1800, priceLabel: '税込',
+      variants: ['板状の大割薪入り（小割薪・焚付材）', '小割薪・焚付材のみ'],
+      image: 'img/set-ita.jpg', imageAlt: '巾着バッグに入った広葉樹薪オールインワンセット', imageStatus: 'actual',
       tags: ['本社で引き取り可', '宅配便は送料別'], uses: ['焚き付け用', '少量パック'], availability: '', shippingNote: '宅配便の送料はお客様のご負担です。',
       buy: true, delivery: ['本社で引き取り', '宅配便（送料はお客様負担）'] },
-    { id: 'kowari', category: 'wood', name: '巾着薪 小割薪のみ 5kg', desc: '火付けから立ち上げまで扱いやすいシンプルな構成。', price: 1800, priceLabel: '税込',
-      image: 'img/kowari.jpg', imageAlt: '小割薪だけを詰めた巾着バッグ', imageStatus: 'actual',
-      tags: ['本社で引き取り可', '宅配便は送料別'], uses: ['焚き付け用', '少量パック'], availability: '', shippingNote: '宅配便の送料はお客様のご負担です。',
-      buy: true, delivery: ['本社で引き取り', '宅配便（送料はお客様負担）'] },
-    { id: 'set8', category: 'wood', name: '小割薪と焚付材 8kg', desc: 'バッグなし、ステッカー付き。本社だけで販売しています。', price: 500, priceLabel: '税込',
-      image: 'img/set-8kg.jpg', imageAlt: '小割薪と焚付材の8kgセット', imageStatus: 'actual',
+    { id: 'kobataba', code: 'S-005', category: 'wood', name: '小束薪 5kg', desc: '小割薪と焚付材のセット（約5kg）。バッグなし、ステッカー付き。本社だけで販売しています。', price: 500, priceLabel: '税込',
+      image: 'img/set-8kg.jpg', imageAlt: '小束薪（小割薪と焚付材のセット）', imageStatus: 'actual',
       tags: ['本社限定', '在庫確認推奨'], uses: ['焚き付け用', '少量パック'], availability: '在庫は電話でご確認ください', shippingNote: '',
       offline: '本社の窓口でお買い求めください。在庫はお電話でご確認ください。' },
     { id: 'coaster', category: 'laser', name: '名入れコースター', desc: '草花のリースで店名やお名前を囲みます。丸形と角形から選べます。', art: 'coaster', uses: ['カフェ・飲食店', '記念品'],
@@ -207,6 +204,7 @@
       ['おすすめ用途', p.uses.join('・')]
     ] : [
       ...(p.buy ? [['受け取り', p.delivery.join('\n')]] : [['販売場所', '北日本木材 本社のみ（旭川市東8条8丁目1-32）\nオンラインでは注文できません。']]),
+      ...(p.variants ? [['パターン', p.variants.join('\n')]] : []),
       ['条件', p.tags.join('\n')],
       ...(p.shippingNote ? [['送料・配送', p.shippingNote]] : []),
       ...(p.availability ? [['在庫', p.availability]] : []),
@@ -252,7 +250,7 @@
   const woodCards = [...$('wood-items').querySelectorAll('.item')];
   const matches = {
     all: () => true,
-    camp: p => ['allinone','kowari'].includes(p.id),
+    camp: p => ['allinone'].includes(p.id),
     start: p => p.uses.includes('焚き付け用'),
     bulk: p => p.uses.includes('大量購入'),
     ship: p => p.delivery?.some(isDelivery),
@@ -352,6 +350,8 @@
     $('pickPrice').textContent = yen(p.price);
     $('pickTags').replaceChildren(...p.tags.map(t => Object.assign(document.createElement('li'), { textContent: t })));
     pickForm.elements.delivery.replaceChildren(...p.delivery.map(d => new Option(d)));
+    $('patternRow').hidden = !p.variants;
+    if (p.variants) pickForm.elements.pattern.replaceChildren(...p.variants.map(v => new Option(v)));
     $('spaceRow').hidden = !p.space;
     $('pickNote').textContent = p.note || '';
     $('pickNote').hidden = !p.note;
@@ -363,12 +363,12 @@
     if (!validate(pickForm)) return;
     const go = e.submitter?.value === 'go';
     const f = fields(pickForm), n = Number(f.n), p = picking;
-    const line = { id: p.id, delivery: f.delivery, space: p.space ? f.space : '' };
+    const line = { id: p.id, pattern: p.variants ? f.pattern : '', delivery: f.delivery, space: p.space ? f.space : '' };
     pick.close();
     toss(pickFrom).then(() => {
-      const same = cart.find(l => l.id === line.id && l.delivery === line.delivery && l.space === line.space);
+      const same = cart.find(l => l.id === line.id && (l.pattern || '') === line.pattern && l.delivery === line.delivery && l.space === line.space);
       if (same) same.n = Math.min(99, same.n + n); else cart.push({ ...line, n });
-      renderCart(); live(`${p.name}をカートに追加しました`); openCart(go);
+      renderCart(); live(`${p.name}${line.pattern ? `（${line.pattern}）` : ''}をカートに追加しました`); openCart(go);
     });
   });
 
@@ -378,12 +378,12 @@
   let cart = [];
   try { cart = JSON.parse(localStorage.getItem('kn-cart2')) || []; } catch {}
   const item = l => ITEMS.find(i => i.id === l.id && i.buy);
-  const valid = l => l && Number.isInteger(l.n) && l.n > 0 && (l.spec ? typeof l.name === 'string' && String(l.thumb).startsWith('data:image/') : item(l) && item(l).delivery.includes(l.delivery));
+  const valid = l => l && Number.isInteger(l.n) && l.n > 0 && (l.spec ? typeof l.name === 'string' && String(l.thumb).startsWith('data:image/') : item(l) && item(l).delivery.includes(l.delivery) && (!item(l).variants || item(l).variants.includes(l.pattern)));
   cart = Array.isArray(cart) ? cart.filter(valid) : [];
   const total = () => cart.reduce((s, l) => s + (l.spec ? 0 : item(l).price * l.n), 0);
   const hasLaser = () => cart.some(l => l.spec), hasWood = () => cart.some(l => !l.spec);
   const anyDelivery = () => cart.some(l => isDelivery(l.delivery));
-  const lineName = l => l.spec ? `【見積】${l.name}` : item(l).name;
+  const lineName = l => l.spec ? `【見積】${l.name}` : item(l).name + (l.pattern ? `（パターン: ${l.pattern}）` : '');
   const lineAmount = l => l.spec ? 'お見積もり' : yen(item(l).price * l.n);
   const summary = () => cart.map(l => `${lineName(l)} × ${l.n}（${lineAmount(l)}）\n　受け取り：${l.delivery}${l.space ? `／荷下ろし場所：${l.space}` : ''}`).join('\n');
   const subtotalText = () => hasWood() ? `${yen(total())}（税込）${hasLaser() ? '・名入れの商品は別途お見積り' : ''}` : '名入れの商品のため、内容を確認してご返信します';
@@ -391,7 +391,7 @@
   // 受付に送る本文（名入れは刻印の内容まで）
   const details = () => cart.map(l => l.spec
     ? `■ 名入れ × ${l.n}／受け取り：${l.delivery}\n${l.spec}${l.note ? `\nご要望：${l.note}` : ''}`
-    : `■ ${item(l).name} × ${l.n}（${yen(item(l).price * l.n)}）／受け取り：${l.delivery}${l.space ? `／荷下ろし場所：${l.space}` : ''}`).join('\n\n');
+    : `■ ${lineName(l)} × ${l.n}（${yen(item(l).price * l.n)}）／受け取り：${l.delivery}${l.space ? `／荷下ろし場所：${l.space}` : ''}`).join('\n\n');
 
   function updateRequestLabels() {
     const quote = hasLaser(), mixed = quote && hasWood();
@@ -424,7 +424,7 @@
         small.textContent = `${l.spec.split('\n').filter(s => /^(形|樹種|文字)/.test(s)).map(s => s.split('（')[0]).join('／')}／${l.delivery}`;
       } else {
         info.append(p.name, document.createElement('br'), yen(p.price));
-        small.textContent = `${l.delivery}${l.space ? `／${l.space}` : ''}`;
+        small.textContent = `${l.pattern ? `パターン：${l.pattern}／` : ''}${l.delivery}${l.space ? `／${l.space}` : ''}`;
       }
       info.append(small);
       li.onclick = e => {

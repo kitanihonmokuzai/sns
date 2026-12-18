@@ -29,6 +29,9 @@
         const card = document.querySelector(
           `.item[data-product="${item.id}"]`,
         );
+        if (Array.isArray(master.variants) && master.variants.length) {
+          item.variants = master.variants;
+        }
         if (typeof master.price === 'number' && master.price > 0) {
           item.price = master.price; // カート計算にも反映する
           const priceEl = card?.querySelector('.price');
