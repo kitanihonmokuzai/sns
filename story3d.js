@@ -172,6 +172,25 @@
     sticks.push(pc); pieces.push(pc);
   }
 
+  // 最初の工程は丸太の山。主役の1本（板・端材の部品でできた丸太）の後ろ・上に積み、
+  // 板に挽く工程へ進む間に山の丸太が奥へ退いて消え、1本だけが残る。
+  const pileLogs = [
+    // [x, y, z, 拡大, 転がり, 長さ比]
+    [-24, CY - 18, 218, 0.86, 0.7, 0.97],
+    [30, CY - 30, 432, 0.8, 2.1, 0.93],
+    [-12, CY - 214, 110, 0.84, 1.4, 0.95],
+    [38, CY - 226, 324, 0.78, 3.0, 0.9],
+    [4, CY - 404, 216, 0.8, 2.6, 0.92],
+  ];
+  pileLogs.forEach(([x, y, z, s, rx, len], idx) => {
+    const pc = prism(circle, L * len, 0, {});
+    pc.name = 'pile'; pc.idx = idx;
+    const home = P(x, y, z, rx, 0, 0, s);
+    const away = P(x - 46, y + 30, z + 120, rx + 0.9, 0, 0, s * 0.8);
+    pc.kf = [home, away, away, away, away, away, away];
+    pieces.push(pc);
+  });
+
   // 端材 → 薪：円錐形（ティピー）に組んで、中心で焚き火
   // 細く割った薪を放射状に並べる。断面の幅方向は円の接線に合わせる。
   offcuts.forEach((pc, n) => {
@@ -298,6 +317,10 @@
       const pose = k[5].slice();
       pose[0] += slideAt(p);
       return pose;
+    }
+    if (pc.name === 'pile') {
+      if (p >= 0.55) return null;
+      return mixPose(k[0], k[1], ramp(p, 0.05 + pc.idx * 0.025, 0.4 + pc.idx * 0.025));
     }
     if (p <= 1) return pc.name === 'stick' ? null : mixPose(k[0],k[1],ramp(p,.48,.94));
     if (pc.name === 'offcut') {
@@ -458,9 +481,9 @@
   function particles(p, t) {
     if (still) return;
 
-    // 製材のおが粉（0→1の間、刃が通る位置から）
+    // 製材のおが粉（丸太の山が退いた後、刃が通る位置から）
     if (p < 1.02) {
-      const q = tseg(p);
+      const q = clamp((tseg(p) - 0.34) / 0.66);
       for (let c = 0; c < 5; c++) {
         const w0 = 0.04 + c * 0.095;
         for (let j = 0; j < (lite ? 4 : 8); j++) {
@@ -612,7 +635,8 @@
     for (const pc of pieces) {
       let pose = pc.name === 'gantry' ? pc.cur : poseOf(pc, pShown);
       if (!pose) continue;
-      const alpha = pc.name === 'offcut' ? fuelAlpha
+      const alpha = pc.name === 'pile' ? 1 - ramp(p, 0.1 + pc.idx * 0.03, 0.42 + pc.idx * 0.03)
+        : pc.name === 'offcut' ? fuelAlpha
         : pc.name === 'gantry' || (pc.name === 'machine' && pc !== table && pc !== plinth) ? toolAlpha
         : pc.name === 'machine' || pc.name === 'coin' ? machineAlpha
         : pc === craft && p >= 4 ? ramp(p,4.42,4.54) : stackAlpha;
@@ -638,6 +662,7 @@
         if (pc.name === 'machine' || pc.name === 'gantry') shade *= 0.8;
         // 長い板や桟木は面の中心深度だけでは順番が逆転するので、積層順を優先。
         let group = 0;
+        if (pc.name === 'pile') group = -2;
         if (pc.name === 'stick') group = 2*pc.layer + 3;
         if (pc.name === 'board') group = 2*layerOf(pc.strip)+2;
         if (pc === plinth) group = 1;
@@ -675,7 +700,7 @@
     }
     // 製材の刃
     if (pShown < 1.02 && !still) {
-      const q = tseg(pShown);
+      const q = clamp((tseg(pShown) - 0.34) / 0.66);
       for (let c = 0; c < 5; c++) {
         const w0 = 0.04 + c * 0.095, u = (q - w0) / 0.09; if (u < 0 || u > 1) continue;
         const bz = 190 - u * 380, wy = CY + yb(c + 1) - 1, pts = [[-330, bz - 7], [330, bz - 7], [330, bz + 7], [-330, bz + 7]].map(([x, z]) => proj(toView([x, wy, z])));
