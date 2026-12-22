@@ -191,6 +191,14 @@
     pieces.push(pc);
   });
 
+  // 主役の1本は板・端材の部品でできているため、そのままだと最初の工程から
+  // カットする線が見えてしまう。線のない普通の丸太を同じ形で重ねて隠し、
+  // 板に挽く工程で刃が通る頃に薄くして、下のカット線が現れるようにする。
+  const heroLog = prism(circle, L, 0, {});
+  heroLog.name = 'heroLog';
+  heroLog.kf = Array(7).fill(P(0, CY, 0));
+  pieces.push(heroLog);
+
   // 端材 → 薪：円錐形（ティピー）に組んで、中心で焚き火
   // 細く割った薪を放射状に並べる。断面の幅方向は円の接線に合わせる。
   offcuts.forEach((pc, n) => {
@@ -322,6 +330,7 @@
       if (p >= 0.55) return null;
       return mixPose(k[0], k[1], ramp(p, 0.05 + pc.idx * 0.025, 0.4 + pc.idx * 0.025));
     }
+    if (pc.name === 'heroLog') return p < 0.6 ? k[0].slice() : null;
     if (p <= 1) return pc.name === 'stick' ? null : mixPose(k[0],k[1],ramp(p,.48,.94));
     if (pc.name === 'offcut') {
       if (p < 2) {
@@ -635,7 +644,8 @@
     for (const pc of pieces) {
       let pose = pc.name === 'gantry' ? pc.cur : poseOf(pc, pShown);
       if (!pose) continue;
-      const alpha = pc.name === 'pile' ? 1 - ramp(p, 0.1 + pc.idx * 0.03, 0.42 + pc.idx * 0.03)
+      const alpha = pc.name === 'heroLog' ? 1 - ramp(p, 0.36, 0.54)
+        : pc.name === 'pile' ? 1 - ramp(p, 0.1 + pc.idx * 0.03, 0.42 + pc.idx * 0.03)
         : pc.name === 'offcut' ? fuelAlpha
         : pc.name === 'gantry' || (pc.name === 'machine' && pc !== table && pc !== plinth) ? toolAlpha
         : pc.name === 'machine' || pc.name === 'coin' ? machineAlpha
@@ -649,7 +659,7 @@
     for (const {pc,pose,alpha,w,vv} of visibleParts) {
       let minX = 1e9, maxX = -1e9, minZ = 1e9, maxZ = -1e9, maxY = -1e9;
       for (const q of w) { minX = Math.min(minX, q[0]); maxX = Math.max(maxX, q[0]); minZ = Math.min(minZ, q[2]); maxZ = Math.max(maxZ, q[2]); maxY = Math.max(maxY, q[1]); }
-      if (pc.name !== 'gantry') shadows.push({ alpha, cx: (minX + maxX) / 2, cz: (minZ + maxZ) / 2, rx: (maxX - minX) / 2, rz: (maxZ - minZ) / 2, h: Math.max(0, (pc.groundY != null ? pc.groundY : GY) - maxY) });
+      if (pc.name !== 'gantry' && pc.name !== 'heroLog') shadows.push({ alpha, cx: (minX + maxX) / 2, cz: (minZ + maxZ) / 2, rx: (maxX - minX) / 2, rz: (maxZ - minZ) / 2, h: Math.max(0, (pc.groundY != null ? pc.groundY : GY) - maxY) });
       for (const f of pc.faces) {
         const q = f.i.map(j => vv[j]), pr = q.map(proj);
         let area = 0; pr.forEach((a, j) => { const b = pr[(j + 1) % pr.length]; area += a[0] * b[1] - b[0] * a[1]; });
@@ -663,6 +673,7 @@
         // 長い板や桟木は面の中心深度だけでは順番が逆転するので、積層順を優先。
         let group = 0;
         if (pc.name === 'pile') group = -2;
+        if (pc.name === 'heroLog') group = 11; // 板・端材の部品より手前に描いてカット線を隠す
         if (pc.name === 'stick') group = 2*pc.layer + 3;
         if (pc.name === 'board') group = 2*layerOf(pc.strip)+2;
         if (pc === plinth) group = 1;
