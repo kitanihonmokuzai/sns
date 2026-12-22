@@ -688,3 +688,80 @@ dialog .btn{border-radius:7px}
 .event-note{max-width:880px;margin:0 auto;padding:2.5rem 1.25rem;text-align:center}
 .event-note h2{margin:0 0 .8rem}
 .event-note p{margin:.4rem 0;line-height:1.8}
+
+/* ================= 2026-12-22 レイアウト改善（横スクロール化・PC余白） ================= */
+/* コンテンツ幅をそろえ、PC全画面でも間延びさせない */
+:root{--wrap:1440px;--pad-x:max(clamp(16px,4vw,56px),calc((100% - var(--wrap))/2))}
+.hd{padding-inline:var(--pad-x)}
+.hero,.story,.shop,.places,.guide,.company,.contact,.fire{padding-inline:var(--pad-x)}
+.shop,.places,.guide,.company,.contact{padding-block:clamp(40px,4.5vw,64px)}
+.band+.shop{padding-top:56px}
+.band>div{padding:8px 0}
+.band b{font-size:clamp(24px,3.2vw,44px)}
+.group+.group{margin-top:44px}
+.shop-head{margin-bottom:24px}
+.faq-title{margin:52px 0 18px}
+.event-note{padding:2rem 1.25rem}
+
+/* ヒーロー：高さを抑え、左の余白を詰める */
+.hero{min-height:min(92svh,880px);padding-top:88px;padding-bottom:40px;gap:clamp(16px,3vw,48px)}
+.slice-wrap{width:min(100%,72svh,720px)}
+.hero h1{margin-bottom:18px}
+.hero .actions{margin-top:22px}
+
+/* 一本の木の行き先：横スクロール */
+.story{display:block;padding-top:36px;padding-bottom:44px}
+.story-head{display:flex;flex-wrap:wrap;align-items:end;gap:8px 28px;margin-bottom:18px}
+.story-head h2{font-size:clamp(30px,3.6vw,48px);line-height:1.25}
+.story-hint{font-size:14px;opacity:.9;padding-bottom:6px}
+.story-head .story-ctl{margin:0 0 2px auto}
+.story-body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,2.5vw,40px);align-items:stretch}
+.story-stick{position:static;height:auto;display:grid;place-items:center;min-width:0}
+#rings{width:min(100%,58vh,560px)}
+.story-steps{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;padding:6px 2px 18px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#c98d4e #00000055;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;cursor:grab}
+.story-steps:active{cursor:grabbing}
+.story-steps::-webkit-scrollbar{height:8px}
+.story-steps::-webkit-scrollbar-thumb{background:#c98d4e;border-radius:99px}
+.story-steps::-webkit-scrollbar-track{background:#00000055;border-radius:99px}
+.story-steps article{flex:0 0 min(320px,82%);min-height:0;max-width:none;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:24px 22px;border:1px solid #ffffff2e;border-radius:14px;background:#1c0d05b8;opacity:.45;transition:opacity .3s,border-color .3s}
+.story-steps article.on{opacity:1;border-color:#ffb15a}
+.story-num{font:700 13px var(--gothic);letter-spacing:.12em;color:#ffb15a}
+.story-steps h3{font-size:clamp(21px,1.9vw,27px);margin:0}
+.story-steps p{font-size:15px;line-height:1.8}
+html.still .story-steps article{opacity:1}
+
+/* 薪セクション：PCでは2カラムにして縦の余白を詰める */
+.fire{padding-block:clamp(40px,4.5vw,64px)}
+.fire-in{max-width:none;gap:36px 48px}
+@media(min-width:1081px){
+  .fire-in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}
+  .fire-num{padding-top:24px}
+  .fire-num strong{font-size:clamp(96px,9vw,150px)}
+  .campfire{width:100%;margin:0}
+  .fire-photos{grid-column:1/-1}
+  .fire-photos img{height:340px}
+  .refill{grid-column:1/-1;grid-template-columns:300px 1fr}
+  .refill img{width:300px}
+  .faq{max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+  .guide .flow{gap:22px}
+}
+
+/* モバイル */
+@media(max-width:1080px){
+  .hero{min-height:0;padding-top:84px;padding-bottom:32px}
+  .story{padding-top:28px;padding-bottom:36px}
+  .story-head{margin-bottom:10px}
+  .story-head .story-ctl{margin-left:0}
+  .story-body{grid-template-columns:minmax(0,1fr);gap:10px}
+  .story-stick{height:auto}
+  #rings{width:min(88vw,40vh)}
+  .story-steps article{flex-basis:min(300px,84%);padding:18px}
+  .fire-in{gap:36px}
+  .fire-photos img{height:240px}
+}
+.story-body{align-items:center}
+.story-steps{align-items:stretch}
+.story-steps article{justify-content:flex-start;min-height:230px}
+#rings{width:min(100%,54vh,520px)}
+@media(min-width:1081px){.fire-num{align-self:center;padding-top:0}}
+@media(max-width:1080px){.story-steps article{min-height:190px}}

@@ -439,12 +439,18 @@
 
   }
 
+  const stepsBox = document.getElementById('storySteps');
   function readScroll() {
     if (playFrom) return;
-    const mid = innerHeight * (innerWidth > 1080 ? 0.5 : 0.72);
-    const centers = arts.map(s => { const b = s.getBoundingClientRect(); return b.top + b.height / 2; });
+    // 横スクロールの位置で進行度を決める（カードの中心が箱の左寄りに来た工程を現在地とする）
     let p = 0;
-    for (let i = 0; i < centers.length - 1; i++) if (mid > centers[i]) p = i + clamp((mid - centers[i]) / (centers[i + 1] - centers[i]));
+    if (stepsBox && arts.length > 1) {
+      const box = stepsBox.getBoundingClientRect();
+      const mid = box.left + Math.min(190, box.width * 0.4);
+      const centers = arts.map(s => { const b = s.getBoundingClientRect(); return b.left + b.width / 2; });
+      for (let i = 0; i < centers.length - 1; i++) if (mid > centers[i]) p = i + clamp((mid - centers[i]) / (centers[i + 1] - centers[i]));
+    }
+    if (stepsBox && stepsBox.scrollLeft >= stepsBox.scrollWidth - stepsBox.clientWidth - 4) p = MAXP;
     pTarget = still ? MAXP : clamp(p, 0, MAXP);
     highlight(p);
   }
@@ -732,11 +738,14 @@
       else engrT = 0;
     }
     if (playFrom) {
-      // 再生中も対応する説明を表示。ユーザーのスクロールで解除する。
-      const i = Math.min(5,Math.floor(pShown));
-      const a = arts[i].getBoundingClientRect(), b = arts[i+1].getBoundingClientRect();
-      const delta = lerp(a.top+a.height/2,b.top+b.height/2,pShown-i)-innerHeight*(innerWidth>1080?.5:.72);
-      if (Math.abs(delta) > .6) scrollBy({top:delta,behavior:'instant'});
+      // 再生中は対応するカードへ横スクロールを追従させる
+      if (stepsBox) {
+        const i = Math.min(5, Math.floor(pShown));
+        const a = arts[i], b = arts[i+1];
+        const box = stepsBox.getBoundingClientRect();
+        const target = stepsBox.scrollLeft + lerp(a.getBoundingClientRect().left, b.getBoundingClientRect().left, pShown - i) - box.left - 2;
+        if (Math.abs(stepsBox.scrollLeft - target) > .6) stepsBox.scrollLeft = target;
+      }
       highlight(pShown);
     }
     frame(now);
@@ -746,11 +755,36 @@
   }
   function kick() { if (running || !visible || document.hidden || ctxLost) return; running = true; last = performance.now(); rafId = requestAnimationFrame(tick); }
 
-  new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) { sizeCanvas(); kick(); } else { cancelAnimationFrame(rafId); running = false; } }).observe(cv);
+  new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) { sizeCanvas(); kick(); } else { cancelAnimationFrame(rafId); running = false; } }).observe(story);
   addEventListener('scroll', () => { if (!still && !playFrom) kick(); }, { passive: true });
+  if (stepsBox) {
+    stepsBox.addEventListener('scroll', () => { if (!still && !playFrom) kick(); }, { passive: true });
+    const goStep = dir => {
+      playFrom = null;
+      const cur = Math.round(pTarget);
+      const next = Math.max(0, Math.min(arts.length - 1, cur + dir));
+      const box = stepsBox.getBoundingClientRect();
+      stepsBox.scrollTo({ left: stepsBox.scrollLeft + arts[next].getBoundingClientRect().left - box.left - 2, behavior: still ? 'auto' : 'smooth' });
+      kick();
+    };
+    const prevBtn = document.getElementById('storyPrev'), nextBtn = document.getElementById('storyNext');
+    if (prevBtn) prevBtn.onclick = () => goStep(-1);
+    if (nextBtn) nextBtn.onclick = () => goStep(1);
+    // PCではドラッグでも横スクロールできるようにする
+    let drag = null;
+    stepsBox.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse') return;
+      drag = { x: e.clientX, left: stepsBox.scrollLeft };
+    });
+    addEventListener('pointermove', e => {
+      if (!drag) return;
+      stepsBox.scrollLeft = drag.left - (e.clientX - drag.x);
+    }, { passive: true });
+    addEventListener('pointerup', () => { drag = null; }, { passive: true });
+  }
   addEventListener('resize', () => { sizeCanvas(); kick(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(rafId); running = false; } else kick(); });
-  if (window.ResizeObserver) new ResizeObserver(() => { sizeCanvas(); kick(); }).observe(cv);
+  if (window.ResizeObserver) new ResizeObserver(() => { sizeCanvas(); kick(); }).observe(story);
   cv.addEventListener('contextlost', e => { e.preventDefault(); ctxLost = true; });
   cv.addEventListener('contextrestored', () => { ctxLost = false; boardDrawn = -1; kick(); });
 
@@ -759,6 +793,7 @@
   if (replay) replay.onclick = () => {
     if (still) return;
     pShown = 0; pTarget = 0; engrT = 0; playFrom = { elapsed: 0 };
+    if (stepsBox) stepsBox.scrollLeft = 0;
     highlight(0);
     kick();
   };

@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@700&family=Yuji+Syuku&family=Klee+One:wght@600&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <link rel="icon" href="img/mark-tk.png">
-<link rel="stylesheet" href="style.css?v=64c5bcf8b5">
+<link rel="stylesheet" href="style.css?v=09b2266f09">
 <!-- アクセス解析（Cloudflare Web Analytics） -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "09f649193b284a81a00f9df6ecd345c4"}'></script>
 <!--ld-->
@@ -381,21 +381,28 @@
 </section>
 
 <section class="story" id="story" aria-labelledby="storyTitle">
-  <div class="story-stick">
-    <canvas id="rings" role="img" aria-label="一本の丸太が、板になり、乾燥材として積まれ、端材が薪の焚き火とレーザー加工の木製品に分かれていく立体アニメーション。">丸太が板になり、端材が薪とレーザー加工の木製品になる立体アニメーションです。</canvas>
+  <div class="story-head">
+    <h2 id="storyTitle">一本の木の行き先</h2>
+    <p class="story-hint">横にスクロールすると、丸太が板・薪・木製品になるまでをご覧いただけます。</p>
     <div class="story-ctl" role="group" aria-label="アニメーションの操作">
+      <button type="button" id="storyPrev" aria-label="前の工程へ">← 前へ</button>
       <button type="button" id="storyPlay">最初から再生</button>
+      <button type="button" id="storyNext" aria-label="次の工程へ">次へ →</button>
     </div>
   </div>
-  <div class="story-steps">
-    <h2 id="storyTitle">一本の木の行き先</h2>
-    <article data-step="1"><h3>北海道の広葉樹が届く</h3><p>固くて目の詰まった北海道の広葉樹の丸太。年輪は一本ごとに違います。</p></article>
-    <article data-step="2"><h3>板に挽く</h3><p>丸太に刃を通し、厚みをそろえた板に挽いていきます。</p></article>
-    <article data-step="3"><h3>乾かして、家具の材料に</h3><p>板の間に桟木をはさんで積み、含水率約10%まで乾燥。旭川の家具づくりを支える材料になります。</p></article>
-    <article data-step="4"><h3>端材が生まれる</h3><p>板をそろえる時に出る端材。家具には使えなくても、木としての質は一級品です。</p></article>
-    <article data-step="5"><h3>端材が薪になる</h3><p>端材を割って、焚き付けと薪に。組み方をそろえて、よく燃える形にします。</p></article>
-    <article data-step="6"><h3>無垢の板に刻印する</h3><p>厚みのある一枚板は、レーザーで北海道の形やマークを刻んで、コースターなどの道具に。</p></article>
-    <article data-step="7"><h3>最後まで使いきる</h3><p>薪は暖と火に、板は道具に。木を知る会社の手で、一本の木を余さず届けます。</p></article>
+  <div class="story-body">
+    <div class="story-stick">
+      <canvas id="rings" role="img" aria-label="一本の丸太が、板になり、乾燥材として積まれ、端材が薪の焚き火とレーザー加工の木製品に分かれていく立体アニメーション。">丸太が板になり、端材が薪とレーザー加工の木製品になる立体アニメーションです。</canvas>
+    </div>
+    <div class="story-steps" id="storySteps" tabindex="0" aria-label="一本の木の行き先（横スクロール）">
+      <article data-step="1"><span class="story-num">1 / 7</span><h3>北海道の広葉樹が届く</h3><p>固くて目の詰まった北海道の広葉樹の丸太。年輪は一本ごとに違います。</p></article>
+      <article data-step="2"><span class="story-num">2 / 7</span><h3>板に挽く</h3><p>丸太に刃を通し、厚みをそろえた板に挽いていきます。</p></article>
+      <article data-step="3"><span class="story-num">3 / 7</span><h3>乾かして、家具の材料に</h3><p>板の間に桟木をはさんで積み、含水率約10%まで乾燥。旭川の家具づくりを支える材料になります。</p></article>
+      <article data-step="4"><span class="story-num">4 / 7</span><h3>端材が生まれる</h3><p>板をそろえる時に出る端材。家具には使えなくても、木としての質は一級品です。</p></article>
+      <article data-step="5"><span class="story-num">5 / 7</span><h3>端材が薪になる</h3><p>端材を割って、焚き付けと薪に。組み方をそろえて、よく燃える形にします。</p></article>
+      <article data-step="6"><span class="story-num">6 / 7</span><h3>無垢の板に刻印する</h3><p>厚みのある一枚板は、レーザーで北海道の形やマークを刻んで、コースターなどの道具に。</p></article>
+      <article data-step="7"><span class="story-num">7 / 7</span><h3>最後まで使いきる</h3><p>薪は暖と火に、板は道具に。木を知る会社の手で、一本の木を余さず届けます。</p></article>
+    </div>
   </div>
 </section>
 
@@ -769,7 +776,7 @@
 <script src="vendor/qr.js"></script>
 <script src="art.js"></script>
 <script src="engrave.js"></script>
-<script src="story3d.js?v=bfc5afb1d6"></script>
+<script src="story3d.js?v=0e30e346dc"></script>
 <script src="app.js"></script>
 <script src="lp-sync.js"></script>
 <script src="fx.js"></script>
