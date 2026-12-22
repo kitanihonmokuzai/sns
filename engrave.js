@@ -51,7 +51,7 @@ window.engrave = (() => {
       round: { name: '丸', cm: [9, 9], path: circle(360, 360, 310) },
       square: { name: '角', cm: [9, 9], path: rr(70, 70, 580, 580, 56) }
     } },
-    tray: { name: 'カフェトレー', text: '', size: 42, motif:'右下のロゴ', shapes: {
+    tray: { name: 'カフェプレート', text: '', size: 42, motif:'右下のロゴ', shapes: {
       rectangle: { name:'長方形', cm:[30,22], path:rr(40,125,640,470,32) },
       grip: { name: '角・持ち手付き', cm: [30, 22], path: all(rr(60, 190, 600, 450, 36), rr(300, 60, 120, 170, 40)), holes: circle(360, 112, 22) },
       paddle: { name: '丸・持ち手付き', cm: [22, 26], path: all(circle(360, 410, 270), rr(310, 40, 100, 160, 40)), holes: circle(360, 90, 20) }
